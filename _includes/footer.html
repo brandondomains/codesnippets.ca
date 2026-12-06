@@ -1,4 +1,13 @@
 <footer class="site-footer">
-  <span>CodeSnippets.ca by <a href="https://www.brandonhimpfen.com/" title="Brandon Himpfen">Brandon Himpfen</a>.</span>
-  <span>Practical snippets for builders.</span>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>CodeSnippets.ca — Indexed in Jekyll, canonical on GitHub Gist.</span>
+    </div>
+    <div class="footer-right">
+      <a href="{{ '/snippets/' | relative_url }}">All {{ site.snippets | size }} snippets</a>
+      <span class="sep">·</span>
+      <span>Curated by <a href="https://www.brandonhimpfen.com/" rel="noopener">Brandon Himpfen</a></span>
+    </div>
+  </div>
 </footer>

@@ -1,20 +1,86 @@
 ---
 layout: default
-title: Snippets
-description: Browse practical developer snippets by language, category, and tag.
+title: Snippet Workbench
+description: Filter and copy developer snippets by language, category, difficulty, or keyword.
 ---
-<section class="section directory-hero">
-  <div class="section-heading split">
-    <div><p class="eyebrow">Snippet directory</p><h1>Browse the working notes of a practical code library.</h1></div>
-    <span class="result-pill" data-result-count>{{ site.snippets | size }} snippets</span>
-  </div>
-  <div class="filters">
-    <label><span>Search</span><input type="search" data-snippet-search placeholder="Search by title, tag, language..."></label>
-    <label><span>Category</span><select data-category-filter><option value="all">All categories</option>{% assign categories = site.snippets | map: 'category' | uniq | sort %}{% for category in categories %}<option value="{{ category | downcase }}">{{ category }}</option>{% endfor %}</select></label>
-  </div>
-  <div class="snippet-grid directory-grid">
-    {% assign snippets = site.snippets | sort: 'title' %}
-    {% for snippet in snippets %}{% include snippet-card.html snippet=snippet %}{% endfor %}
-  </div>
-  <div class="no-results" hidden>No snippets match the current filters.</div>
-</section>
+<div class="workbench-layout">
+  <aside class="workbench-sidebar" aria-label="Faceted filters">
+    <div class="sidebar-group">
+      <label class="sidebar-label" for="wb-search">Filter Query</label>
+      <div class="search-box">
+        <input id="wb-search" type="search" data-snippet-search placeholder="e.g. stream, sqlite, retry...">
+        <button type="button" class="clear-search" data-clear-filters hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-label">Language</span>
+      <div class="facet-list" data-facet-group="language">
+        <button type="button" class="facet-btn is-active" data-filter-type="language" data-filter-value="all">
+          <span>All Languages</span>
+          <span class="facet-count">{{ site.snippets | size }}</span>
+        </button>
+        {% assign langs = site.snippets | map: 'language' | uniq | sort %}
+        {% for lang in langs %}
+          {% assign l_count = site.snippets | where: 'language', lang | size %}
+          <button type="button" class="facet-btn" data-filter-type="language" data-filter-value="{{ lang | downcase }}">
+            <span>{{ lang }}</span>
+            <span class="facet-count">{{ l_count }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-label">Category</span>
+      <div class="facet-list" data-facet-group="category">
+        <button type="button" class="facet-btn is-active" data-filter-type="category" data-filter-value="all">
+          <span>All Categories</span>
+          <span class="facet-count">{{ site.snippets | size }}</span>
+        </button>
+        {% assign cats = site.snippets | map: 'category' | uniq | sort %}
+        {% for cat in cats %}
+          {% assign c_count = site.snippets | where: 'category', cat | size %}
+          <button type="button" class="facet-btn" data-filter-type="category" data-filter-value="{{ cat | downcase }}">
+            <span>{{ cat }}</span>
+            <span class="facet-count">{{ c_count }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="sidebar-group">
+      <span class="sidebar-label">Complexity</span>
+      <div class="facet-pills" data-facet-group="difficulty">
+        <button type="button" class="pill-toggle is-active" data-filter-type="difficulty" data-filter-value="all">Any</button>
+        <button type="button" class="pill-toggle" data-filter-type="difficulty" data-filter-value="beginner">Beginner</button>
+        <button type="button" class="pill-toggle" data-filter-type="difficulty" data-filter-value="intermediate">Intermediate</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="workbench-results">
+    <div class="results-toolbar">
+      <div>
+        <h1 class="workbench-heading">Snippet Workbench</h1>
+        <p class="workbench-sub">Press <kbd>/</kbd> anywhere to focus search. Click any code block header to copy.</p>
+      </div>
+      <div class="results-meta">
+        <span class="result-badge" data-result-count>{{ site.snippets | size }} snippets</span>
+      </div>
+    </div>
+
+    <div class="tile-grid" data-snippet-grid>
+      {% assign sorted_snippets = site.snippets | sort: 'title' %}
+      {% for snippet in sorted_snippets %}
+        {% include snippet-card.html snippet=snippet %}
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" data-no-results hidden>
+      <h3>No matching snippets</h3>
+      <p>Try clearing one of your language or category filters, or search by a broader keyword.</p>
+      <button type="button" class="btn btn-primary" data-clear-filters>Reset all filters</button>
+    </div>
+  </section>
+</div>

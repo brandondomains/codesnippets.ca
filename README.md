@@ -1,6 +1,6 @@
-# CodeSnippets.ca Jekyll Site
+# CodeSnippets.ca
 
-A polished Jekyll version of the CodeSnippets.ca static site. It keeps the original visual direction, removes the fragile local `fetch()` dependency, and generates snippet pages from Jekyll collections.
+A developer-focused Jekyll static site for indexing, previewing, and copying dependency-light code snippets backed by canonical GitHub Gists.
 
 ## Structure
 
@@ -9,61 +9,50 @@ A polished Jekyll version of the CodeSnippets.ca static site. It keeps the origi
 ├── _config.yml
 ├── _data/snippets.json
 ├── _includes/
+│   ├── footer.html
+│   ├── header.html
+│   └── snippet-card.html
 ├── _layouts/
+│   ├── default.html
+│   └── snippet.html
 ├── _snippets/
 ├── assets/
+│   ├── css/styles.css
+│   ├── images/logo.svg
+│   └── js/site.js
 ├── snippets/index.html
-├── about.html
 └── index.html
 ```
 
-## How snippets work
+## Snippet Front Matter Format
 
-Each snippet has a Markdown file in `_snippets/` with front matter:
+Each entry in `_snippets/` defines metadata and inline source code so static search and one-click copying work without runtime JSON fetches:
 
 ```yaml
 ---
-title: Node: Read a Large File Line-by-Line
-slug: node-read-large-file-line-by-line
-language: JavaScript
-category: Node.js
+title: "TypeScript: Exhaustive Switch Guard"
+slug: typescript-exhaustive-switch-guard
+filename: assertNever.ts
+language: TypeScript
+lang_badge: ts
+category: TypeScript
 difficulty: Beginner
-tags: [node, streams, files]
-description: Read a large text file safely using Node.js streams.
-gist_url: https://gist.github.com/your-username/example
+lines: 18
+runtime: "TypeScript >= 5.0"
+tags: ["typescript", "discriminated-unions", "type-safety", "never"]
+description: "Enforce compile-time exhaustiveness checks on discriminated unions."
+gist_url: https://gist.github.com/brandonhimpfen/typescript-exhaustive-switch-guard
 featured: true
+code: |
+  export function assertNever(value: never, message?: string): never {
+    throw new Error(message ?? `Unhandled discriminated union member: ${JSON.stringify(value)}`);
+  }
 ---
 ```
 
-The `_data/snippets.json` file is included as a lightweight database reference, but the generated pages use the `_snippets` collection so the site works on static hosting without fetching JSON in the browser.
-
-## Run locally
+## Local Development
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
-
-Then open:
-
-```text
-http://localhost:4000
-```
-
-## Deploy
-
-This should work on GitHub Pages, Cloudflare Pages, Netlify, or any static host that can build Jekyll.
-
-For Cloudflare Pages, use:
-
-```text
-Build command: bundle exec jekyll build
-Output directory: _site
-```
-
-## Updating content
-
-1. Add or edit a file in `_snippets/`.
-2. Update the `gist_url` to point to the canonical GitHub Gist.
-3. Set `featured: true` for snippets that should appear on the homepage.
-4. Rebuild and deploy.
