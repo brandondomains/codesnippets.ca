@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-group-jsonl-by-key.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "de86d5d407b1480382f2aa9a1c158b8b"
 gist_url: "https://gist.github.com/brandonhimpfen/de86d5d407b1480382f2aa9a1c158b8b"
 updated: 2026-05-24
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Group JSONL (NDJSON) records by key into separate output files while streaming.

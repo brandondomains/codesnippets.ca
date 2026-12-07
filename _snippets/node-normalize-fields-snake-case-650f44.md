@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-normalize-fields-snake-case.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "650f445c608c26b7694784ae21d08248"
 gist_url: "https://gist.github.com/brandonhimpfen/650f445c608c26b7694784ae21d08248"
 updated: 2026-05-31
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Normalize CSV or JSONL field names to snake_case while streaming.

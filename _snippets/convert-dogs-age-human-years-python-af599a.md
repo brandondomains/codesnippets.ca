@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "convert-dogs-age-human-years-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "af599a2d150ce2193198c3c8e45b8587"
 gist_url: "https://gist.github.com/brandonhimpfen/af599a2d150ce2193198c3c8e45b8587"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   dog_age = int(input("Enter your dog's age in years: "))
 
   if dog_age <= 0:

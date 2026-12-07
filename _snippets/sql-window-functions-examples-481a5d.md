@@ -5,12 +5,12 @@ language: "SQL"
 rouge_lang: "sql"
 category: "GitHub Gist"
 filename: "sql-window-functions-examples.sql"
-tags: [sql]
+tags: ["sql"]
 gist_id: "481a5d0453a0d529635c53b3516f6ed4"
 gist_url: "https://gist.github.com/brandonhimpfen/481a5d0453a0d529635c53b3516f6ed4"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   -- SQL Window Function Examples (PostgreSQL)
   --
   -- Window functions perform calculations across related rows without

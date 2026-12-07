@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "js-debounce.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "eb31f6750fb00c0370c62885024cbf11"
 gist_url: "https://gist.github.com/brandonhimpfen/eb31f6750fb00c0370c62885024cbf11"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   /**
    * debounce(fn, wait)
    *

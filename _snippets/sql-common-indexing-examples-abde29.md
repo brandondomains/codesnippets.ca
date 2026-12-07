@@ -5,12 +5,12 @@ language: "SQL"
 rouge_lang: "sql"
 category: "GitHub Gist"
 filename: "sql-common-indexing-examples.sql"
-tags: [sql]
+tags: ["sql"]
 gist_id: "abde29f00b035ce981a4970ec5d8d398"
 gist_url: "https://gist.github.com/brandonhimpfen/abde29f00b035ce981a4970ec5d8d398"
 updated: 2026-07-19
 synced_from_gist: true
-code: |
+code: |2
   -- PostgreSQL Common Indexing Examples
   --
   -- Indexes speed up data retrieval by allowing PostgreSQL to locate rows

@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "purchased-item-tracker-txt.py"
-tags: [python]
+tags: ["python"]
 gist_id: "6f0386db727696389dc227a210edfbc9"
 gist_url: "https://gist.github.com/brandonhimpfen/6f0386db727696389dc227a210edfbc9"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # Initialize an empty list to store purchased items
   purchased_items = []
 

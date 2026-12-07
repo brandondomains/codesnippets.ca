@@ -5,12 +5,12 @@ language: "SQL"
 rouge_lang: "sql"
 category: "GitHub Gist"
 filename: "sql-postgres-json-query-examples.sql"
-tags: [sql]
+tags: ["sql"]
 gist_id: "5cca7c5b29ef29a7d3c1719bc367e887"
 gist_url: "https://gist.github.com/brandonhimpfen/5cca7c5b29ef29a7d3c1719bc367e887"
 updated: 2026-07-19
 synced_from_gist: true
-code: |
+code: |2
   -- PostgreSQL JSON / JSONB Examples
   --
   -- PostgreSQL supports both JSON and JSONB.

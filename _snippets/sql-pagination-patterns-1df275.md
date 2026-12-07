@@ -5,12 +5,12 @@ language: "Markdown"
 rouge_lang: "markdown"
 category: "GitHub Gist"
 filename: "sql-pagination-patterns.md"
-tags: [markdown]
+tags: ["markdown"]
 gist_id: "1df275e9da9ca1cce057ad4d11e1a8d5"
 gist_url: "https://gist.github.com/brandonhimpfen/1df275e9da9ca1cce057ad4d11e1a8d5"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # SQL Pagination Patterns
 
   Use OFFSET for small datasets and random-access pages. Use keyset/seek for deep paging and stability.

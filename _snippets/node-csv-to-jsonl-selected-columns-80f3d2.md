@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-csv-to-jsonl-selected-columns.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "80f3d25d165e7826fe63607a6a8b1220"
 gist_url: "https://gist.github.com/brandonhimpfen/80f3d25d165e7826fe63607a6a8b1220"
 updated: 2026-05-31
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Convert CSV to JSONL with selected columns and type coercion.

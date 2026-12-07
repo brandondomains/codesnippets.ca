@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-detect-duplicate-fields.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "bc5ba2a4e78bc39058c68fc806bd17e6"
 gist_url: "https://gist.github.com/brandonhimpfen/bc5ba2a4e78bc39058c68fc806bd17e6"
 updated: 2026-07-04
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Detect duplicate CSV headers or duplicate JSONL keys while streaming.

@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-profile-numeric-columns.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "a2b9bf4e4a215ff0943ad544d7abf8e4"
 gist_url: "https://gist.github.com/brandonhimpfen/a2b9bf4e4a215ff0943ad544d7abf8e4"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Profile numeric CSV/JSONL columns while streaming.

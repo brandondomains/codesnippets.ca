@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-validate-jsonl-shape.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "18282415acbaae040ce563ff5c8c3d05"
 gist_url: "https://gist.github.com/brandonhimpfen/18282415acbaae040ce563ff5c8c3d05"
 updated: 2026-05-24
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Validate JSONL (NDJSON) schema shape while streaming.

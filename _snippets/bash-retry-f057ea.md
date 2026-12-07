@@ -5,12 +5,12 @@ language: "Bash"
 rouge_lang: "bash"
 category: "GitHub Gist"
 filename: "bash-retry.sh"
-tags: [bash]
+tags: ["bash"]
 gist_id: "f057ea110f27198d47d512b3bf947f65"
 gist_url: "https://gist.github.com/brandonhimpfen/f057ea110f27198d47d512b3bf947f65"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env bash
   # -----------------------------------------------------------------------------
   # Bash retry helper

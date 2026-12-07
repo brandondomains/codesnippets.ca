@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "photography-print-price.py"
-tags: [python]
+tags: ["python"]
 gist_id: "96128fbc436da86d07350a2435bb9f26"
 gist_url: "https://gist.github.com/brandonhimpfen/96128fbc436da86d07350a2435bb9f26"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env python3
   """
   Photo Print Price Calculator (CLI)

@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "python-sqlite-helper.py"
-tags: [python]
+tags: ["python"]
 gist_id: "6f31cf867051399f6addec24fbc3d294"
 gist_url: "https://gist.github.com/brandonhimpfen/6f31cf867051399f6addec24fbc3d294"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env python3
   """
   Basic SQLite helper (no dependencies).

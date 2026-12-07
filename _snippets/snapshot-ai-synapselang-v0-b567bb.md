@@ -5,12 +5,12 @@ language: "Markdown"
 rouge_lang: "markdown"
 category: "GitHub Gist"
 filename: "snapshot-ai-synapselang-v0.md"
-tags: [markdown]
+tags: ["markdown"]
 gist_id: "b567bbafe2fb01b8d029562567fdea19"
 gist_url: "https://gist.github.com/brandonhimpfen/b567bbafe2fb01b8d029562567fdea19"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # SynapseLang v0 Snapshot
 
   ## Context

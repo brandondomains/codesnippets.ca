@@ -5,12 +5,12 @@ language: "Ruby"
 rouge_lang: "ruby"
 category: "GitHub Gist"
 filename: "convert-cats-age-human-years-ruby.rb"
-tags: [ruby]
+tags: ["ruby"]
 gist_id: "212e2df314212cf987e27e9c5111e7a3"
 gist_url: "https://gist.github.com/brandonhimpfen/212e2df314212cf987e27e9c5111e7a3"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   cat_age = 5 # replace with the actual age of your cat
   human_age = 0
 

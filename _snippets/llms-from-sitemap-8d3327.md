@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "llms_from_sitemap.py"
-tags: [python]
+tags: ["python"]
 gist_id: "8d3327353b04cadd161bcf5996a924be"
 gist_url: "https://gist.github.com/brandonhimpfen/8d3327353b04cadd161bcf5996a924be"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env python3
 
   import argparse

@@ -5,12 +5,12 @@ language: "Ruby"
 rouge_lang: "ruby"
 category: "GitHub Gist"
 filename: "convert-dogs-age-human-years-ruby.rb"
-tags: [ruby]
+tags: ["ruby"]
 gist_id: "7aaa8fb8b7c560a5f4a154a3338c731c"
 gist_url: "https://gist.github.com/brandonhimpfen/7aaa8fb8b7c560a5f4a154a3338c731c"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   dog_age = 6 # replace with the actual age of your dog
   human_age = 0
 

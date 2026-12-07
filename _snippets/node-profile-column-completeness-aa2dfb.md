@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-profile-column-completeness.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "aa2dfb326d7d083ac125ebb0ae2a2845"
 gist_url: "https://gist.github.com/brandonhimpfen/aa2dfb326d7d083ac125ebb0ae2a2845"
 updated: 2026-07-04
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Profile CSV/JSONL column completeness while streaming.

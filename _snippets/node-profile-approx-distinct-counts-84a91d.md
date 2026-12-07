@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-profile-approx-distinct-counts.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "84a91d1304d334d4bff1b8dfa6a9521d"
 gist_url: "https://gist.github.com/brandonhimpfen/84a91d1304d334d4bff1b8dfa6a9521d"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Estimate distinct value counts in CSV or JSONL while streaming.

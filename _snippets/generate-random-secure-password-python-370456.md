@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "generate-random-secure-password-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "370456982e3e2ece9e6713c6c235a401"
 gist_url: "https://gist.github.com/brandonhimpfen/370456982e3e2ece9e6713c6c235a401"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   import random
   import string
 

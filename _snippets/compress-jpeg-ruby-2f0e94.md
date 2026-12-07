@@ -5,12 +5,12 @@ language: "Ruby"
 rouge_lang: "ruby"
 category: "GitHub Gist"
 filename: "compress-jpeg-ruby.rb"
-tags: [ruby]
+tags: ["ruby"]
 gist_id: "2f0e94a6ced2561bb2947d6ae51268d8"
 gist_url: "https://gist.github.com/brandonhimpfen/2f0e94a6ced2561bb2947d6ae51268d8"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   require 'mini_magick'
 
   # open the input file

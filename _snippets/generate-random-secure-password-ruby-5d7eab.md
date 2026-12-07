@@ -5,12 +5,12 @@ language: "Ruby"
 rouge_lang: "ruby"
 category: "GitHub Gist"
 filename: "generate-random-secure-password-ruby.rb"
-tags: [ruby]
+tags: ["ruby"]
 gist_id: "5d7eab0e91acdd25814e1242bd398380"
 gist_url: "https://gist.github.com/brandonhimpfen/5d7eab0e91acdd25814e1242bd398380"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # Define an array of characters to use in the password
   characters = [('a'..'z'), ('A'..'Z'), (0..9)].map(&:to_a).flatten + ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '[', ']', '{', '}', '|', '\\', ';', ':', ',', '.', '<', '>', '/', '?']
 

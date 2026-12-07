@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-profile-value-frequencies.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "cdc2a10fbfd47eb8689fe28d1d3fb6a4"
 gist_url: "https://gist.github.com/brandonhimpfen/cdc2a10fbfd47eb8689fe28d1d3fb6a4"
 updated: 2026-07-05
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Profile CSV/JSONL value frequencies while streaming.

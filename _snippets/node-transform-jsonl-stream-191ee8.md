@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-transform-jsonl-stream.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "191ee8ea404103ec34e61243ed2bfc36"
 gist_url: "https://gist.github.com/brandonhimpfen/191ee8ea404103ec34e61243ed2bfc36"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Stream-transform JSONL (NDJSON) from stdin to stdout with backpressure.

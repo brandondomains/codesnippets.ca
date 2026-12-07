@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-dedupe-jsonl-by-key.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "3d1a4a4492943b972e351759b9409d8d"
 gist_url: "https://gist.github.com/brandonhimpfen/3d1a4a4492943b972e351759b9409d8d"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Deduplicate JSONL (NDJSON) records by key while streaming.

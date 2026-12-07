@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "convert-fahrenheit-celsius-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "a756b310926ab083d95ec1d7f11fab2e"
 gist_url: "https://gist.github.com/brandonhimpfen/a756b310926ab083d95ec1d7f11fab2e"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # Get temperature in Fahrenheit from user
   fahrenheit = float(input("Enter temperature in Fahrenheit: "))
 

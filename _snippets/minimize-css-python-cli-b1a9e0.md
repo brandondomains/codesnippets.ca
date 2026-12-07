@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "minimize-css-python-cli.py"
-tags: [python]
+tags: ["python"]
 gist_id: "b1a9e00f91257c26a0568b4a8bd02059"
 gist_url: "https://gist.github.com/brandonhimpfen/b1a9e00f91257c26a0568b4a8bd02059"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   import argparse
   import csscompressor
 

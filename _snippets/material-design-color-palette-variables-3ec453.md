@@ -5,12 +5,12 @@ language: "Stylus"
 rouge_lang: "stylus"
 category: "GitHub Gist"
 filename: "material-design-color-palette-variables.styl"
-tags: [stylus]
+tags: ["stylus"]
 gist_id: "3ec45357a97dc0c34e0496416577a970"
 gist_url: "https://gist.github.com/brandonhimpfen/3ec45357a97dc0c34e0496416577a970"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   /* Material Design Colour Palette
      by Brandon Himpfen https://www.brandonhimpfen.com/ */
 

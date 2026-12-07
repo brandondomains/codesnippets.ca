@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-write-jsonl-atomic.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "a9e20c080a7a041633075b6c37c988bc"
 gist_url: "https://gist.github.com/brandonhimpfen/a9e20c080a7a041633075b6c37c988bc"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Stream-write JSONL (NDJSON) safely with atomic write.

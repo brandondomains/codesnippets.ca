@@ -5,19 +5,19 @@ language: "Go"
 rouge_lang: "go"
 category: "GitHub Gist"
 filename: "go-read-file-line-by-line.go"
-tags: [go]
+tags: ["go"]
 gist_id: "245f323a55b75c7e173f713add919cac"
 gist_url: "https://gist.github.com/brandonhimpfen/245f323a55b75c7e173f713add919cac"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   package main
 
   import (
-  	"bufio"
-  	"fmt"
-  	"log"
-  	"os"
+      "bufio"
+      "fmt"
+      "log"
+      "os"
   )
 
   // Read a file line-by-line using bufio.Scanner.
@@ -25,37 +25,37 @@ code: |
   // - Scanner has a default token limit (64K). If you may have long lines,
   //   increase the buffer size (shown below).
   func main() {
-  	if len(os.Args) < 2 {
-  		log.Fatalf("usage: %s <path-to-file>", os.Args[0])
-  	}
+      if len(os.Args) < 2 {
+          log.Fatalf("usage: %s <path-to-file>", os.Args[0])
+      }
 
-  	path := os.Args[1]
+      path := os.Args[1]
 
-  	f, err := os.Open(path)
-  	if err != nil {
-  		log.Fatalf("open file: %v", err)
-  	}
-  	defer f.Close()
+      f, err := os.Open(path)
+      if err != nil {
+          log.Fatalf("open file: %v", err)
+      }
+      defer f.Close()
 
-  	scanner := bufio.NewScanner(f)
+      scanner := bufio.NewScanner(f)
 
-  	// Increase the scanner buffer in case lines are longer than 64K.
-  	// Adjust maxCapacity to your expected maximum line length.
-  	const maxCapacity = 1024 * 1024 // 1MB
-  	buf := make([]byte, 64*1024)    // initial buffer size
-  	scanner.Buffer(buf, maxCapacity)
+      // Increase the scanner buffer in case lines are longer than 64K.
+      // Adjust maxCapacity to your expected maximum line length.
+      const maxCapacity = 1024 * 1024 // 1MB
+      buf := make([]byte, 64*1024)    // initial buffer size
+      scanner.Buffer(buf, maxCapacity)
 
-  	lineNum := 0
-  	for scanner.Scan() {
-  		lineNum++
-  		line := scanner.Text()
+      lineNum := 0
+      for scanner.Scan() {
+          lineNum++
+          line := scanner.Text()
 
-  		// Do something with the line
-  		fmt.Printf("%d: %s\n", lineNum, line)
-  	}
+          // Do something with the line
+          fmt.Printf("%d: %s\n", lineNum, line)
+      }
 
-  	if err := scanner.Err(); err != nil {
-  		log.Fatalf("scan error: %v", err)
-  	}
+      if err := scanner.Err(); err != nil {
+          log.Fatalf("scan error: %v", err)
+      }
   }
 ---

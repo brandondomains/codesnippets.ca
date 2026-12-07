@@ -5,12 +5,12 @@ language: "SQL"
 rouge_lang: "sql"
 category: "GitHub Gist"
 filename: "sql-postgres-generate-date-series.sql"
-tags: [sql]
+tags: ["sql"]
 gist_id: "7ee99a6194ec8966f125b830cc46cdc5"
 gist_url: "https://gist.github.com/brandonhimpfen/7ee99a6194ec8966f125b830cc46cdc5"
 updated: 2026-07-19
 synced_from_gist: true
-code: |
+code: |2
   -- PostgreSQL Date Series Examples
   --
   -- generate_series(start, stop, step) creates a row for each value in a range.

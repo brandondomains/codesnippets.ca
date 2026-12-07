@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-compare-distinct-count-estimates.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "1984150c1950f2adcb6517938448163b"
 gist_url: "https://gist.github.com/brandonhimpfen/1984150c1950f2adcb6517938448163b"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Compare exact and approximate distinct counts while streaming.

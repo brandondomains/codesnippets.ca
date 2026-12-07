@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "calculate-final-amount-monthly-savings-plan-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "59b187bfca230bfc8c4de8834475574c"
 gist_url: "https://gist.github.com/brandonhimpfen/59b187bfca230bfc8c4de8834475574c"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   def calculate_final_amount(principal, monthly_deposit, annual_interest_rate, num_of_years, compounding_period):
       # Convert interest rate to monthly rate
       monthly_interest_rate = (annual_interest_rate / 100) / 12

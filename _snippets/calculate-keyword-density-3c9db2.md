@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "calculate-keyword-density.py"
-tags: [python]
+tags: ["python"]
 gist_id: "3c9db2f55dd994e13e53331e42e599bb"
 gist_url: "https://gist.github.com/brandonhimpfen/3c9db2f55dd994e13e53331e42e599bb"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   import re
   from collections import Counter
 

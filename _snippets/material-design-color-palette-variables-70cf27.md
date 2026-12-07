@@ -5,12 +5,12 @@ language: "Less"
 rouge_lang: "less"
 category: "GitHub Gist"
 filename: "material-design-color-palette-variables.less"
-tags: [less]
+tags: ["less"]
 gist_id: "70cf27e3d9b98195f3ee52c2fee2e53d"
 gist_url: "https://gist.github.com/brandonhimpfen/70cf27e3d9b98195f3ee52c2fee2e53d"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   //
   // Material Design Color Palette
   // by Brandon Himpfen https://www.brandonhimpfen.com/

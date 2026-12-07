@@ -5,12 +5,12 @@ language: "Bash"
 rouge_lang: "bash"
 category: "GitHub Gist"
 filename: "docker-debug-container-one-liners.sh"
-tags: [bash]
+tags: ["bash"]
 gist_id: "d954e2200bda1296d9a7d8e5e1c61167"
 gist_url: "https://gist.github.com/brandonhimpfen/d954e2200bda1296d9a7d8e5e1c61167"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # Docker Debug Container One-Liners
   # Use these to quickly troubleshoot networking, DNS, HTTP, TLS, ports, etc.
   # without installing tools on your host machine.

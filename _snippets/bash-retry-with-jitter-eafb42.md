@@ -5,12 +5,12 @@ language: "Bash"
 rouge_lang: "bash"
 category: "GitHub Gist"
 filename: "bash-retry-with-jitter.sh"
-tags: [bash]
+tags: ["bash"]
 gist_id: "eafb4219ff5b4ace389b43eda268877c"
 gist_url: "https://gist.github.com/brandonhimpfen/eafb4219ff5b4ace389b43eda268877c"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env bash
   # -----------------------------------------------------------------------------
   # Bash retry helper with exponential backoff + jitter

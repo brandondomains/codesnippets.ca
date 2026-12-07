@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-infer-jsonl-schema-shape.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "ceba8f0df427858bac91d745cf42fba2"
 gist_url: "https://gist.github.com/brandonhimpfen/ceba8f0df427858bac91d745cf42fba2"
 updated: 2026-05-31
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Infer a simple schema shape from JSONL sample rows.

@@ -5,12 +5,12 @@ language: "SCSS"
 rouge_lang: "scss"
 category: "GitHub Gist"
 filename: "material-design-color-palette-variables.scss"
-tags: [scss]
+tags: ["scss"]
 gist_id: "924312d7f62a07a550af9373a9ae521d"
 gist_url: "https://gist.github.com/brandonhimpfen/924312d7f62a07a550af9373a9ae521d"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   // Material Design Color Palette
   // by Brandon Himpfen https://www.brandonhimpfen.com/
 

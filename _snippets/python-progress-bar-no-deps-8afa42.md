@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "python-progress-bar-no-deps.py"
-tags: [python]
+tags: ["python"]
 gist_id: "8afa4260e70820264f00b1062600f34c"
 gist_url: "https://gist.github.com/brandonhimpfen/8afa4260e70820264f00b1062600f34c"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env python3
   """
   Dependency-free progress bar for Python.

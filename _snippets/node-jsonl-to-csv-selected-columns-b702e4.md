@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-jsonl-to-csv-selected-columns.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "b702e42c23849434923c03fe05ec36fa"
 gist_url: "https://gist.github.com/brandonhimpfen/b702e42c23849434923c03fe05ec36fa"
 updated: 2026-05-31
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Convert JSONL (NDJSON) to CSV with selected columns.

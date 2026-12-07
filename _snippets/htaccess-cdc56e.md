@@ -1,16 +1,16 @@
 ---
 title: "A boilerplate for Apache HTTP server config."
 description: "Self-contained .Htaccess code snippet synced from GitHub Gist."
-language: "ApacheConf"
-rouge_lang: "apacheconf"
+language: "Apache"
+rouge_lang: "apache"
 category: "GitHub Gist"
 filename: ".htaccess"
-tags: [apacheconf]
+tags: ["apache"]
 gist_id: "cdc56eeaf5efd6307217427441a7e75d"
 gist_url: "https://gist.github.com/brandonhimpfen/cdc56eeaf5efd6307217427441a7e75d"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # .htaccess #
 
   # CORS enabled image

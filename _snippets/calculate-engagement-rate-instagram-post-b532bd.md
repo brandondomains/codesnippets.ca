@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "calculate-engagement-rate-instagram-post.py"
-tags: [python]
+tags: ["python"]
 gist_id: "b532bd88ee20c24ff5288584a14b5d15"
 gist_url: "https://gist.github.com/brandonhimpfen/b532bd88ee20c24ff5288584a14b5d15"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # Import necessary modules
   import math
 

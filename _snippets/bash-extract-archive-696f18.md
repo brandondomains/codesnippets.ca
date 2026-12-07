@@ -5,12 +5,12 @@ language: "Bash"
 rouge_lang: "bash"
 category: "GitHub Gist"
 filename: "bash-extract-archive.sh"
-tags: [bash]
+tags: ["bash"]
 gist_id: "696f180b1b990d2b175195a54b8575a9"
 gist_url: "https://gist.github.com/brandonhimpfen/696f180b1b990d2b175195a54b8575a9"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env bash
   # -----------------------------------------------------------------------------
   # Extract any archive (zip, tar.gz, tgz, tar.bz2, tar.xz, 7z, rar, etc.)

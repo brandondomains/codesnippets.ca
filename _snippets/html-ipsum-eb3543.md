@@ -5,12 +5,12 @@ language: "Markdown"
 rouge_lang: "markdown"
 category: "GitHub Gist"
 filename: "html-ipsum.md"
-tags: [markdown]
+tags: ["markdown"]
 gist_id: "eb3543b88f79dd451193dca98895c01e"
 gist_url: "https://gist.github.com/brandonhimpfen/eb3543b88f79dd451193dca98895c01e"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   ## Long Paragraph
 
   ```

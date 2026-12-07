@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-read-large-file-line-by-line.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "f3b791e1f16a07cdc1f7d010af86fdd1"
 gist_url: "https://gist.github.com/brandonhimpfen/f3b791e1f16a07cdc1f7d010af86fdd1"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Read a large file line-by-line (streams) in Node.js.

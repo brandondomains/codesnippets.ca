@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "selling-price-photography-print-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "c08759920edebc7eacb29478638c3ce4"
 gist_url: "https://gist.github.com/brandonhimpfen/c08759920edebc7eacb29478638c3ce4"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   import argparse
 
   # Define the command-line arguments

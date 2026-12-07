@@ -5,12 +5,12 @@ language: "SQL"
 rouge_lang: "sql"
 category: "GitHub Gist"
 filename: "sql-postgres-upsert-examples.sql"
-tags: [sql]
+tags: ["sql"]
 gist_id: "8721fcacbdfa112acc67eb72a7a7e860"
 gist_url: "https://gist.github.com/brandonhimpfen/8721fcacbdfa112acc67eb72a7a7e860"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   -- PostgreSQL UPSERT Examples
   --
   -- UPSERT allows you to insert a row or update an existing row when a

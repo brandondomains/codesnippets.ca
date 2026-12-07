@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "calculate-bmi-imperial-units.py"
-tags: [python]
+tags: ["python"]
 gist_id: "0cc6948812590e173a9e977665916228"
 gist_url: "https://gist.github.com/brandonhimpfen/0cc6948812590e173a9e977665916228"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   # BMI Calculator (imperial units)
 
   # Get input values from the user

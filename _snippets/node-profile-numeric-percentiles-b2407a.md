@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-profile-numeric-percentiles.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "b2407a41cf71588c038faebed321fa0e"
 gist_url: "https://gist.github.com/brandonhimpfen/b2407a41cf71588c038faebed321fa0e"
 updated: 2026-07-12
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Profile approximate numeric percentiles from CSV or JSONL while streaming.

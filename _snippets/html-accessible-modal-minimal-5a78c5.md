@@ -5,12 +5,12 @@ language: "HTML"
 rouge_lang: "html"
 category: "GitHub Gist"
 filename: "html-accessible-modal-minimal.html"
-tags: [html]
+tags: ["html"]
 gist_id: "5a78c5c07f41d3a368d794448c5861b5"
 gist_url: "https://gist.github.com/brandonhimpfen/5a78c5c07f41d3a368d794448c5861b5"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   <!doctype html>
   <html lang="en">
   <head>

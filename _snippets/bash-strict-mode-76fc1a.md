@@ -5,12 +5,12 @@ language: "Bash"
 rouge_lang: "bash"
 category: "GitHub Gist"
 filename: "bash-strict-mode.sh"
-tags: [bash]
+tags: ["bash"]
 gist_id: "76fc1a3613fb799b942a3ac2df802f06"
 gist_url: "https://gist.github.com/brandonhimpfen/76fc1a3613fb799b942a3ac2df802f06"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env bash
   # -----------------------------------------------------------------------------
   # Bash Strict Mode Starter Template

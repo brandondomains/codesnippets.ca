@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-sort-jsonl-external.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "ee4d2eab4e6fc0c5e84955ae60452491"
 gist_url: "https://gist.github.com/brandonhimpfen/ee4d2eab4e6fc0c5e84955ae60452491"
 updated: 2026-05-24
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * External sort for large JSONL files by key.

@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "convert-cats-age-human-years-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "a93ee6476cbb3f64809341446920b1ee"
 gist_url: "https://gist.github.com/brandonhimpfen/a93ee6476cbb3f64809341446920b1ee"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   cat_age = int(input("Enter cat's age in cat years: "))
 
   if cat_age == 0:

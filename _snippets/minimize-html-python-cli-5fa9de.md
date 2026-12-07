@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "minimize-html-python-cli.py"
-tags: [python]
+tags: ["python"]
 gist_id: "5fa9de2cfe3c92945b5c3780dcccc613"
 gist_url: "https://gist.github.com/brandonhimpfen/5fa9de2cfe3c92945b5c3780dcccc613"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   import argparse
   from bs4 import BeautifulSoup
 

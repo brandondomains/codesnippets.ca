@@ -5,12 +5,12 @@ language: "JavaScript"
 rouge_lang: "javascript"
 category: "GitHub Gist"
 filename: "node-parse-delimited-streaming.js"
-tags: [javascript]
+tags: ["javascript"]
 gist_id: "362d78001b792350da6789fb10df217a"
 gist_url: "https://gist.github.com/brandonhimpfen/362d78001b792350da6789fb10df217a"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env node
   /**
    * Parse a delimited file (CSV-like) line-by-line with streaming output (no deps).

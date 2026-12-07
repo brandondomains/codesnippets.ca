@@ -5,12 +5,12 @@ language: "HTML"
 rouge_lang: "html"
 category: "GitHub Gist"
 filename: "html-responsive-images-srcset-sizes.html"
-tags: [html]
+tags: ["html"]
 gist_id: "b9de66f55b97f01a32b06f0958a4278b"
 gist_url: "https://gist.github.com/brandonhimpfen/b9de66f55b97f01a32b06f0958a4278b"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   <!doctype html>
   <html lang="en">
   <head>

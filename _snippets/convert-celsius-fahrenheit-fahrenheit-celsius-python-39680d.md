@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "convert-celsius-fahrenheit-fahrenheit-celsius-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "39680de82a3633be23deb65d6ef6ea07"
 gist_url: "https://gist.github.com/brandonhimpfen/39680de82a3633be23deb65d6ef6ea07"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   def celsius_to_fahrenheit(celsius):
       """
       Convert temperature in Celsius to Fahrenheit

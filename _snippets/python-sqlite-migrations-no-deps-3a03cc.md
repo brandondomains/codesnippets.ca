@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "python-sqlite-migrations-no-deps.py"
-tags: [python]
+tags: ["python"]
 gist_id: "3a03ccaba08b27376bbb047d603c712e"
 gist_url: "https://gist.github.com/brandonhimpfen/3a03ccaba08b27376bbb047d603c712e"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   #!/usr/bin/env python3
   """
   Basic SQLite migrations runner (no dependencies).

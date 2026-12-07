@@ -5,12 +5,12 @@ language: "Python"
 rouge_lang: "python"
 category: "GitHub Gist"
 filename: "calculate-flight-time-two-cities-python.py"
-tags: [python]
+tags: ["python"]
 gist_id: "6761bcf16cf6c988922924f2d2a7bbd4"
 gist_url: "https://gist.github.com/brandonhimpfen/6761bcf16cf6c988922924f2d2a7bbd4"
 updated: 2026-05-13
 synced_from_gist: true
-code: |
+code: |2
   from geopy.geocoders import Nominatim
   from geopy.distance import great_circle
   import math
