@@ -17,8 +17,13 @@ layout: default
       {% if page.updated %}<span class="meta-date">Updated {{ page.updated | date: "%b %-d, %Y" }}</span>{% endif %}
     </div>
 
-    <h1 class="detail-title">{{ page.title }}</h1>
+    <h1 class="detail-title detail-filename-title">{{ page.filename | default: page.slug }}</h1>
+    {% if page.title and page.title != page.filename %}
+    <p class="detail-subtitle">{{ page.title }}</p>
+    {% endif %}
+    {% if page.description %}
     <p class="detail-description">{{ page.description }}</p>
+    {% endif %}
 
     {% if page.tags %}
     <div class="tag-row">
@@ -56,7 +61,8 @@ layout: default
     </div>
   </section>
 
-  {% if content != "" %}
+  {% assign trimmed_content = content | strip %}
+  {% if trimmed_content != "" %}
   <section class="detail-notes prose">
     {{ content }}
   </section>

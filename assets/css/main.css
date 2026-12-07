@@ -948,15 +948,29 @@ a:hover {
 }
 
 .detail-title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: clamp(26px, 3.2vw, 34px);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
+.detail-filename-title {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.detail-subtitle {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
 .detail-description {
   margin: 0 0 18px;
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
