@@ -14,7 +14,7 @@ bundle exec jekyll serve --livereload
 Run the sync script locally (requires Python 3.10+, zero external pip packages):
 
 ```bash
-python3 scripts/sync_gists.py --username brandonhimpfen
+python3 scripts/sync_gists.py --username brandonhimpfen --prune
 ```
 
 Optional environment variable `GITHUB_TOKEN` (or `GIST_SYNC_TOKEN` in GitHub Actions) increases the GitHub REST API rate limit from 60 to 5,000 requests/hour and allows reading secret gists if desired (`--include-secret`).

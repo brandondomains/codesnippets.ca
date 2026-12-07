@@ -89,6 +89,18 @@ title: "Home"
             {% include rouge_code.html code=snippet.code rouge_lang=snippet.rouge_lang lang=snippet.language %}
           </div>
         </div>
+      {% else %}
+        <div class="wb-pane is-active">
+          <div class="wb-toolbar">
+            <div class="wb-tab-info">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="wb-active-file">awaiting-gist-sync.md</span>
+            </div>
+          </div>
+          <div class="wb-summary-strip">
+            <p>Run the <strong>Sync GitHub Gists</strong> workflow in Actions to populate this workbench from your public Gists.</p>
+          </div>
+        </div>
       {% endfor %}
     </div>
   </div>
@@ -184,10 +196,12 @@ title: "Home"
     {% endfor %}
   </div>
 
-  <div id="empty-state" class="empty-state" hidden>
-    <h3>No matching snippets found</h3>
-    <p>Try clearing your search term or switching back to all languages.</p>
+  <div id="empty-state" class="empty-state" {% if sorted_snippets.size > 0 %}hidden{% endif %}>
+    <h3>{% if sorted_snippets.size > 0 %}No matching snippets found{% else %}No snippets synced yet{% endif %}</h3>
+    <p>{% if sorted_snippets.size > 0 %}Try clearing your search term or switching back to all languages.{% else %}Run the GitHub Actions Gist sync workflow or execute <code>python3 scripts/sync_gists.py --prune</code> to import your public Gists.{% endif %}</p>
+    {% if sorted_snippets.size > 0 %}
     <button type="button" id="empty-reset" class="btn-primary">Show All Snippets</button>
+    {% endif %}
   </div>
 </section>
 

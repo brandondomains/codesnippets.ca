@@ -97,7 +97,6 @@
     } else {
       url.searchParams.delete("q");
     }
-    // Normalize legacy ?tag= into ?q= once hydrated
     url.searchParams.delete("tag");
 
     if (selectedSlug && selectedSlug !== defaultSlug) {
