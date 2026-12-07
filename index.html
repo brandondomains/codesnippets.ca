@@ -86,7 +86,7 @@ title: "Home"
           </div>
 
           <div class="wb-code-scroll rouge-surface" id="wb-code-{{ snippet.slug }}">
-            {% include rouge_code.html code=snippet.code lang=snippet.rouge_lang | default: snippet.language %}
+            {% include rouge_code.html code=snippet.code rouge_lang=snippet.rouge_lang lang=snippet.language %}
           </div>
         </div>
       {% endfor %}
@@ -166,7 +166,7 @@ title: "Home"
             <a href="{{ snippet.url | relative_url }}" class="expand-link">Open snippet →</a>
           </div>
           <div class="card-code-scroll rouge-surface" id="code-{{ snippet.slug }}">
-            {% include rouge_code.html code=snippet.code lang=snippet.rouge_lang | default: snippet.language %}
+            {% include rouge_code.html code=snippet.code rouge_lang=snippet.rouge_lang lang=snippet.language %}
           </div>
         </div>
 

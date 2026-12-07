@@ -52,7 +52,7 @@ layout: default
     </div>
 
     <div class="workbench-code rouge-surface" id="detail-raw-code">
-      {% include rouge_code.html code=page.code lang=page.rouge_lang | default: page.language %}
+      {% include rouge_code.html code=page.code rouge_lang=page.rouge_lang lang=page.language %}
     </div>
   </section>
 
