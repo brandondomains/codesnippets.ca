@@ -15,7 +15,7 @@ description: "About CodeSnippets.ca, editorial standards, and MIT open-source li
   <ul>
     <li><strong>Standard library first:</strong> Snippets rely on native language standard libraries or ubiquitous POSIX tools wherever practical so you can paste them into existing codebases without adding third-party packages.</li>
     <li><strong>Explicit error handling:</strong> Every recipe handles timeouts, malformed inputs, and clean resource teardown rather than omitting edge cases for brevity.</li>
-    <li><strong>Version-tracked via Gist:</strong> Each snippet links directly to its canonical <a href="https://gist.github.com/brandonhimpfen" target="_blank" rel="noopener noreferrer">GitHub Gist</a> for raw file downloads, forks, and revision history.</li>
+    <li><strong>Automated Gist synchronization:</strong> Each snippet is synced directly from its canonical <a href="https://gist.github.com/brandonhimpfen" target="_blank" rel="noopener noreferrer">GitHub Gist</a> via scheduled GitHub Actions workflows and highlighted at build time with Rouge.</li>
   </ul>
 
   <h2>Open Source License (MIT)</h2>

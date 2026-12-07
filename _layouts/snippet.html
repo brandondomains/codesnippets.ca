@@ -4,14 +4,14 @@ layout: default
 
 <article class="snippet-detail container">
   <div class="breadcrumb">
-    <a href="{{ '/' | relative_url }}">← Back to Index &amp; Workbench</a>
+    <a href="{{ '/' | relative_url }}?snippet={{ page.slug | url_encode }}">← Back to Index &amp; Workbench</a>
     <span class="crumb-sep">/</span>
-    <span class="crumb-lang">{{ page.language }}</span>
+    <a href="{{ '/' | relative_url }}?lang={{ page.language | downcase | url_encode }}#snippets" class="crumb-lang">{{ page.language }}</a>
   </div>
 
   <header class="detail-header">
     <div class="detail-meta-row">
-      <span class="lang-pill lang-{{ page.language | downcase | slugify }}">{{ page.language }}</span>
+      <a href="{{ '/' | relative_url }}?lang={{ page.language | downcase | url_encode }}#snippets" class="lang-pill lang-{{ page.language | downcase | slugify }}">{{ page.language }}</a>
       {% if page.runtime %}<span class="meta-badge">{{ page.runtime }}</span>{% endif %}
       {% if page.category %}<span class="meta-badge">{{ page.category }}</span>{% endif %}
       {% if page.updated %}<span class="meta-date">Updated {{ page.updated | date: "%b %-d, %Y" }}</span>{% endif %}
@@ -51,8 +51,8 @@ layout: default
       </div>
     </div>
 
-    <div class="workbench-code">
-      <pre><code id="detail-raw-code" class="language-{{ page.language | downcase }}">{{ page.code | escape }}</code></pre>
+    <div class="workbench-code rouge-surface" id="detail-raw-code">
+      {% include rouge_code.html code=page.code lang=page.rouge_lang | default: page.language %}
     </div>
   </section>
 

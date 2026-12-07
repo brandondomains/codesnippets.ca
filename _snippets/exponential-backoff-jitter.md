@@ -2,6 +2,7 @@
 title: "Exponential Backoff with Full Jitter"
 description: "Resilient retry wrapper using capped exponential backoff and full random jitter to prevent thundering-herd retries against rate-limited APIs."
 language: "Python"
+rouge_lang: "python"
 runtime: "Python 3.10+"
 category: "Networking"
 filename: "retry_backoff.py"

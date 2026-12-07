@@ -9,11 +9,11 @@ title: "Home"
   <div class="hero-top">
     <div class="hero-eyebrow">
       <span class="pulse-dot" aria-hidden="true"></span>
-      <span>{{ site.snippets.size }} Verified Snippets · Zero External Dependencies</span>
+      <span>{{ site.snippets.size }} Verified Snippets · Build-Time Rouge Highlighting · Gist Synced</span>
     </div>
     <h1>Clean, drop-in code for everyday engineering problems.</h1>
     <p class="hero-lead">
-      A fast, searchable library of self-contained functions, shell recipes, and configuration patterns. Inspect snippets in the split-pane workbench, filter by language or tag, copy in one click, or open the revisioned Gist.
+      A fast, searchable library of self-contained functions, shell recipes, and configuration patterns. Inspect snippets in the split-pane workbench, filter by language or tag with shareable URLs, copy in one click, or open the revisioned Gist.
     </p>
   </div>
 
@@ -57,6 +57,9 @@ title: "Home"
             </div>
 
             <div class="wb-toolbar-actions">
+              <button type="button" class="btn-ghost btn-sm" data-share-snippet="{{ snippet.slug }}" title="Copy shareable workbench URL">
+                <span>Share State</span>
+              </button>
               <a href="{{ snippet.url | relative_url }}" class="btn-ghost btn-sm" title="Open full snippet page">
                 <span>Permalink</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -82,8 +85,8 @@ title: "Home"
             </div>
           </div>
 
-          <div class="wb-code-scroll">
-            <pre class="wb-pre"><code id="wb-code-{{ snippet.slug }}">{{ snippet.code | escape }}</code></pre>
+          <div class="wb-code-scroll rouge-surface" id="wb-code-{{ snippet.slug }}">
+            {% include rouge_code.html code=snippet.code lang=snippet.rouge_lang | default: snippet.language %}
           </div>
         </div>
       {% endfor %}
@@ -96,7 +99,7 @@ title: "Home"
   <div class="controls-stack">
     <div class="search-input-wrap">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="snippet-search" placeholder="Filter workbench &amp; index by language, keyword, function, or #tag (press / to focus)..." autocomplete="off" aria-label="Search code snippets">
+      <input type="search" id="snippet-search" placeholder="Filter workbench &amp; index by language, keyword, function, or #tag (press / to focus, Esc to clear)..." autocomplete="off" aria-label="Search code snippets">
       <kbd class="kbd-hint">/</kbd>
     </div>
 
@@ -115,7 +118,7 @@ title: "Home"
       </div>
 
       <div class="filter-status">
-        <span id="visible-count">Showing {{ site.snippets.size }} snippets</span>
+        <span id="visible-count" aria-live="polite">Showing {{ site.snippets.size }} snippets</span>
         <button type="button" id="reset-filters" class="btn-link" hidden>Reset filters</button>
       </div>
     </div>
@@ -162,7 +165,9 @@ title: "Home"
             <a href="{{ snippet.url | relative_url }}" class="file-bar-link">{{ snippet.filename | default: snippet.slug }}</a>
             <a href="{{ snippet.url | relative_url }}" class="expand-link">Open snippet →</a>
           </div>
-          <pre class="card-pre"><code id="code-{{ snippet.slug }}">{{ snippet.code | escape }}</code></pre>
+          <div class="card-code-scroll rouge-surface" id="code-{{ snippet.slug }}">
+            {% include rouge_code.html code=snippet.code lang=snippet.rouge_lang | default: snippet.language %}
+          </div>
         </div>
 
         <div class="card-footer">
@@ -190,7 +195,7 @@ title: "Home"
   <div class="contribute-card">
     <div class="contribute-text">
       <h2>Looking for a specific utility or language?</h2>
-      <p>Every snippet is maintained as a public GitHub Gist with revision history and issue comments. Browse the complete Gist archive or read the editorial standards.</p>
+      <p>Every snippet is synced from a public GitHub Gist with revision history and issue comments. Browse the complete Gist archive or read the editorial standards.</p>
     </div>
     <div class="contribute-actions">
       <a href="{{ site.author.gists }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Explore GitHub Gists</a>

@@ -2,6 +2,7 @@
 title: "Strict Bash Boilerplate with Flock Singleton Guard"
 description: "Production cron and deployment script template combining strict error flags, cleanup traps, and non-blocking flock concurrency protection."
 language: "Bash"
+rouge_lang: "bash"
 runtime: "Bash 4+ / util-linux"
 category: "Operations"
 filename: "safe_job.sh"

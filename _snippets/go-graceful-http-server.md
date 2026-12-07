@@ -2,6 +2,7 @@
 title: "Graceful HTTP Server Shutdown with Signal Context"
 description: "Standard-library Go HTTP server configured with explicit read/write/idle timeouts and clean SIGINT/SIGTERM connection draining."
 language: "Go"
+rouge_lang: "go"
 runtime: "Go 1.22+"
 category: "Networking"
 filename: "server_graceful.go"

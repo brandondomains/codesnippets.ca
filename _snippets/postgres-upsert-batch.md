@@ -2,6 +2,7 @@
 title: "Idempotent Batch Upsert with Change Detection"
 description: "PostgreSQL ON CONFLICT upsert pattern using IS DISTINCT FROM so unchanged rows are not rewritten, avoiding unnecessary WAL bloat and trigger fires."
 language: "SQL"
+rouge_lang: "sql"
 runtime: "PostgreSQL 14+"
 category: "Databases"
 filename: "upsert_items.sql"

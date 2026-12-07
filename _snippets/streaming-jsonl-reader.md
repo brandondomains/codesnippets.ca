@@ -2,6 +2,7 @@
 title: "Memory-Safe Streaming JSONL Reader & Writer"
 description: "Generator-based NDJSON/JSONL reader and atomic line writer for processing multi-gigabyte log and telemetry files without loading into RAM."
 language: "Python"
+rouge_lang: "python"
 runtime: "Python 3.11+"
 category: "Data & I/O"
 filename: "jsonl_stream.py"

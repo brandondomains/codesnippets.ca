@@ -2,6 +2,7 @@
 title: "Atomic File Write via Tempfile & Rename"
 description: "Write configuration or state files safely in Rust by flushing to a sibling temporary file and atomically renaming into place."
 language: "Rust"
+rouge_lang: "rust"
 runtime: "Rust 1.80+ (std)"
 category: "Filesystem"
 filename: "atomic_write.rs"

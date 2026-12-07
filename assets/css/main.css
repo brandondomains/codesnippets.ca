@@ -421,15 +421,6 @@ a:hover {
   overflow: auto;
 }
 
-.wb-pre {
-  margin: 0;
-  padding: 16px 20px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.65;
-  color: #e2e8f0;
-}
-
 /* Search & Filter Bar */
 .filter-bar-section {
   padding-top: 8px;
@@ -623,6 +614,7 @@ a:hover {
 .lang-bash { color: #34d399; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.25); }
 .lang-sql { color: #a78bfa; background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.25); }
 .lang-go { color: #22d3ee; background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.25); }
+.lang-typescript { color: #60a5fa; background: rgba(96, 165, 250, 0.12); border-color: rgba(96, 165, 250, 0.25); }
 
 .runtime-text {
   font-family: var(--font-mono);
@@ -685,7 +677,8 @@ a:hover {
 }
 
 .btn-copy-sm.is-copied,
-.btn-copy.is-copied {
+.btn-copy.is-copied,
+.btn-ghost.is-copied {
   border-color: var(--accent-emerald);
   color: var(--accent-emerald);
   background: rgba(52, 211, 153, 0.12);
@@ -749,17 +742,6 @@ a:hover {
 
 .expand-link:hover {
   text-decoration: underline;
-}
-
-.card-pre {
-  margin: 0;
-  padding: 13px 14px;
-  max-height: 215px;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 12.2px;
-  line-height: 1.58;
-  color: #e2e8f0;
 }
 
 .card-footer {
@@ -1017,16 +999,6 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.workbench-code pre {
-  margin: 0;
-  padding: 20px 22px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.68;
-  color: #e2e8f0;
 }
 
 .detail-notes {

@@ -1,0 +1,11 @@
+{%- comment -%}
+Renders snippet code through Kramdown/Rouge at build time so every code pane
+gets full syntax highlighting tokens with zero client-side JS highlighters.
+{%- endcomment -%}
+{%- assign fence_lang = include.lang | default: "plaintext" | downcase | strip -%}
+{%- capture fenced_md -%}
+```{{ fence_lang }}
+{{ include.code }}
+```
+{%- endcapture -%}
+{{ fenced_md | markdownify }}

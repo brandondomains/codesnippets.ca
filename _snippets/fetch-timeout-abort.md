@@ -2,6 +2,7 @@
 title: "Typed Fetch Wrapper with AbortSignal Timeout & JSON Guard"
 description: "Zero-dependency browser and Node.js 20+ fetch helper that enforces request timeouts, checks HTTP status codes, and parses JSON safely."
 language: "JavaScript"
+rouge_lang: "javascript"
 runtime: "ES2023 / Node 20+"
 category: "Networking"
 filename: "fetchJson.js"

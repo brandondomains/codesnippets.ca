@@ -27,14 +27,21 @@
     }, 1800);
   }
 
-  // Copy code & copy permalink handlers
+  // Extract clean source text from Rouge containers (excluding line number tables if present)
+  function extractCodeText(containerEl) {
+    if (!containerEl) return "";
+    const codeNode = containerEl.querySelector("td.rouge-code pre") || containerEl.querySelector("pre code") || containerEl;
+    return codeNode.textContent.replace(/\n$/, "");
+  }
+
+  // Copy code, copy permalink, and share workbench URL state
   document.addEventListener("click", async (event) => {
     const copyBtn = event.target.closest("[data-copy-target]");
     if (copyBtn) {
       const targetId = copyBtn.getAttribute("data-copy-target");
-      const codeEl = document.getElementById(targetId);
-      if (!codeEl) return;
-      await copyText(codeEl.textContent);
+      const containerEl = document.getElementById(targetId);
+      if (!containerEl) return;
+      await copyText(extractCodeText(containerEl));
       flashButton(copyBtn, "Copied!");
       return;
     }
@@ -45,10 +52,17 @@
       if (!shareUrl) return;
       await copyText(shareUrl);
       flashButton(shareBtn, "Link Copied!");
+      return;
+    }
+
+    const shareStateBtn = event.target.closest("[data-share-snippet]");
+    if (shareStateBtn) {
+      await copyText(window.location.href);
+      flashButton(shareStateBtn, "URL Copied!");
     }
   });
 
-  // Workbench switching & Index filtering
+  // Workbench switching, Two-Way URL State & Index filtering
   const searchInput = document.getElementById("snippet-search");
   const cards = Array.from(document.querySelectorAll(".snippet-card"));
   const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
@@ -62,12 +76,61 @@
   const wbListCount = document.getElementById("wb-list-count");
   const workbenchEl = document.getElementById("workbench");
 
+  const defaultSlug = wbItems.length ? wbItems[0].dataset.wbSlug : "";
   let activeLang = "all";
   let query = "";
-  let selectedSlug = wbItems.length ? wbItems[0].dataset.wbSlug : "";
+  let selectedSlug = defaultSlug;
+  let isHydratingFromUrl = false;
 
-  function selectWorkbenchSnippet(slug, shouldScroll = false) {
+  function syncUrlState(pushHistory = false) {
+    if (isHydratingFromUrl || !window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+
+    if (activeLang && activeLang !== "all") {
+      url.searchParams.set("lang", activeLang);
+    } else {
+      url.searchParams.delete("lang");
+    }
+
+    if (query) {
+      url.searchParams.set("q", query);
+    } else {
+      url.searchParams.delete("q");
+    }
+    // Normalize legacy ?tag= into ?q= once hydrated
+    url.searchParams.delete("tag");
+
+    if (selectedSlug && selectedSlug !== defaultSlug) {
+      url.searchParams.set("snippet", selectedSlug);
+    } else {
+      url.searchParams.delete("snippet");
+    }
+
+    const nextUrl = url.pathname + (url.search ? url.search : "") + url.hash;
+    if (pushHistory) {
+      window.history.pushState({ lang: activeLang, q: query, snippet: selectedSlug }, "", nextUrl);
+    } else {
+      window.history.replaceState({ lang: activeLang, q: query, snippet: selectedSlug }, "", nextUrl);
+    }
+  }
+
+  function setLanguagePillUI(lang) {
+    const normalized = (lang || "all").trim().toLowerCase();
+    const matchedPill = filterPills.find((p) => (p.dataset.lang || "").toLowerCase() === normalized);
+    activeLang = matchedPill ? normalized : "all";
+
+    filterPills.forEach((p) => {
+      const isMatch = (p.dataset.lang || "").toLowerCase() === activeLang;
+      p.classList.toggle("is-active", isMatch);
+      p.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    });
+  }
+
+  function selectWorkbenchSnippet(slug, { shouldScroll = false, syncUrl = true, pushHistory = false } = {}) {
     if (!slug) return;
+    const targetItem = wbItems.find((item) => item.dataset.wbSlug === slug);
+    if (!targetItem) return;
+
     selectedSlug = slug;
 
     wbItems.forEach((item) => {
@@ -85,21 +148,24 @@
     if (shouldScroll && workbenchEl) {
       workbenchEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+    if (syncUrl) {
+      syncUrlState(pushHistory);
+    }
   }
 
   wbItems.forEach((item) => {
     item.addEventListener("click", () => {
-      selectWorkbenchSnippet(item.dataset.wbSlug, false);
+      selectWorkbenchSnippet(item.dataset.wbSlug, { shouldScroll: false, syncUrl: true, pushHistory: true });
     });
   });
 
   document.addEventListener("click", (event) => {
     const loadBtn = event.target.closest("[data-load-wb]");
     if (!loadBtn) return;
-    selectWorkbenchSnippet(loadBtn.getAttribute("data-load-wb"), true);
+    selectWorkbenchSnippet(loadBtn.getAttribute("data-load-wb"), { shouldScroll: true, syncUrl: true, pushHistory: true });
   });
 
-  function applyFilters() {
+  function applyFilters({ syncUrl = true, pushHistory = false } = {}) {
     let shownCards = 0;
     const visibleSlugs = [];
 
@@ -117,7 +183,6 @@
       }
     });
 
-    // Keep workbench sidebar synchronized with active filters
     wbItems.forEach((item) => {
       const slug = item.dataset.wbSlug;
       item.hidden = !visibleSlugs.includes(slug);
@@ -128,7 +193,7 @@
     }
 
     if (visibleSlugs.length > 0 && !visibleSlugs.includes(selectedSlug)) {
-      selectWorkbenchSnippet(visibleSlugs[0], false);
+      selectWorkbenchSnippet(visibleSlugs[0], { shouldScroll: false, syncUrl: false });
     }
 
     if (visibleCount) {
@@ -140,25 +205,23 @@
     if (emptyState) {
       emptyState.hidden = shownCards > 0;
     }
+
+    if (syncUrl) {
+      syncUrlState(pushHistory);
+    }
   }
 
   filterPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      filterPills.forEach((p) => {
-        p.classList.remove("is-active");
-        p.setAttribute("aria-pressed", "false");
-      });
-      pill.classList.add("is-active");
-      pill.setAttribute("aria-pressed", "true");
-      activeLang = (pill.dataset.lang || "all").trim().toLowerCase();
-      applyFilters();
+      setLanguagePillUI(pill.dataset.lang || "all");
+      applyFilters({ syncUrl: true, pushHistory: true });
     });
   });
 
   if (searchInput) {
     searchInput.addEventListener("input", (event) => {
       query = event.target.value.trim().replace(/^#/, "").toLowerCase();
-      applyFilters();
+      applyFilters({ syncUrl: true, pushHistory: false });
     });
   }
 
@@ -167,46 +230,85 @@
     if (!tagBtn) return;
     query = (tagBtn.dataset.tag || "").trim().toLowerCase();
     if (searchInput) searchInput.value = query;
-    applyFilters();
+    applyFilters({ syncUrl: true, pushHistory: true });
   });
 
-  function clearAll() {
-    activeLang = "all";
+  function clearAll(pushHistory = true) {
+    setLanguagePillUI("all");
     query = "";
     if (searchInput) searchInput.value = "";
-    filterPills.forEach((p) => {
-      const isAll = p.dataset.lang === "all";
-      p.classList.toggle("is-active", isAll);
-      p.setAttribute("aria-pressed", isAll ? "true" : "false");
-    });
-    applyFilters();
+    applyFilters({ syncUrl: true, pushHistory });
   }
 
-  if (resetBtn) resetBtn.addEventListener("click", clearAll);
-  if (emptyReset) emptyReset.addEventListener("click", clearAll);
+  if (resetBtn) resetBtn.addEventListener("click", () => clearAll(true));
+  if (emptyReset) emptyReset.addEventListener("click", () => clearAll(true));
 
-  // URL ?tag= and ?snippet= deep-linking support
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("tag")) {
-    query = params.get("tag").trim().replace(/^#/, "").toLowerCase();
+  function hydrateFromUrl() {
+    isHydratingFromUrl = true;
+    const params = new URLSearchParams(window.location.search);
+
+    const urlLang = params.get("lang");
+    setLanguagePillUI(urlLang || "all");
+
+    const urlQuery = params.get("q") || params.get("tag") || "";
+    query = urlQuery.trim().replace(/^#/, "").toLowerCase();
     if (searchInput) searchInput.value = query;
-  }
-  if (params.has("snippet")) {
-    selectWorkbenchSnippet(params.get("snippet").trim(), false);
+
+    const urlSnippet = params.get("snippet");
+    if (urlSnippet) {
+      selectWorkbenchSnippet(urlSnippet.trim(), { shouldScroll: false, syncUrl: false });
+    } else if (defaultSlug) {
+      selectWorkbenchSnippet(defaultSlug, { shouldScroll: false, syncUrl: false });
+    }
+
+    if (cards.length > 0) {
+      applyFilters({ syncUrl: false });
+    }
+    isHydratingFromUrl = false;
   }
 
-  // Keyboard shortcut '/' to focus search
+  window.addEventListener("popstate", () => {
+    hydrateFromUrl();
+  });
+
+  // Keyboard shortcuts: '/' focuses search, 'Escape' clears active filters, Up/Down navigates workbench
   document.addEventListener("keydown", (event) => {
-    if (event.key === "/" && searchInput && document.activeElement !== searchInput) {
-      const tag = document.activeElement?.tagName;
-      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+    const tag = document.activeElement?.tagName;
+    const isTyping = tag === "INPUT" || tag === "TEXTAREA";
+
+    if (event.key === "/" && searchInput && !isTyping) {
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+
+    if (event.key === "Escape") {
+      if (isTyping) {
+        document.activeElement.blur();
+      }
+      if (activeLang !== "all" || query) {
+        clearAll(true);
+      }
+      return;
+    }
+
+    if (!isTyping && (event.key === "ArrowDown" || event.key === "ArrowUp") && wbItems.length > 0) {
+      const visibleItems = wbItems.filter((el) => !el.hidden);
+      if (!visibleItems.length) return;
+      const idx = visibleItems.findIndex((el) => el.dataset.wbSlug === selectedSlug);
+      if (idx === -1) return;
+      if (document.activeElement && workbenchEl && workbenchEl.contains(document.activeElement)) {
         event.preventDefault();
-        searchInput.focus();
+        const nextIdx = event.key === "ArrowDown"
+          ? (idx + 1) % visibleItems.length
+          : (idx - 1 + visibleItems.length) % visibleItems.length;
+        const nextItem = visibleItems[nextIdx];
+        nextItem.focus();
+        selectWorkbenchSnippet(nextItem.dataset.wbSlug, { shouldScroll: false, syncUrl: true, pushHistory: false });
       }
     }
   });
 
-  if (cards.length > 0) {
-    applyFilters();
-  }
+  hydrateFromUrl();
+  syncUrlState(false);
 })();

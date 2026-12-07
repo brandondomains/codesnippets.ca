@@ -2,6 +2,7 @@
 title: "Deterministic SHA-256 Directory Manifest"
 description: "Walk a directory tree in sorted order and emit a reproducible SHA-256 checksum manifest suitable for release verification and artifact auditing."
 language: "Python"
+rouge_lang: "python"
 runtime: "Python 3.11+"
 category: "Security & Integrity"
 filename: "dir_manifest.py"

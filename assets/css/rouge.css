@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Build-Time Rouge Syntax Highlighting — Obsidian Slate Token Palette
+   ========================================================================== */
+
+.rouge-surface .highlight {
+  margin: 0;
+  background: transparent;
+  color: #e2e8f0;
+}
+
+.rouge-surface pre.highlight {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-mono);
+}
+
+.rouge-surface code {
+  font-family: var(--font-mono);
+  background: transparent;
+  padding: 0;
+}
+
+/* Workbench, Card, and Detail sizing inside Rouge blocks */
+.wb-code-scroll.rouge-surface .highlight pre {
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.card-code-scroll.rouge-surface .highlight pre {
+  padding: 13px 14px;
+  max-height: 215px;
+  overflow: auto;
+  font-size: 12.2px;
+  line-height: 1.58;
+}
+
+.workbench-code.rouge-surface .highlight pre {
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+
+/* Comments */
+.highlight .c,
+.highlight .ch,
+.highlight .cd,
+.highlight .cm,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs {
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Keywords & Operators */
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kv {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.highlight .kt {
+  color: #22d3ee;
+}
+
+.highlight .o,
+.highlight .ow {
+  color: #7dd3fc;
+}
+
+/* Strings & Regex */
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s2,
+.highlight .sh,
+.highlight .sx,
+.highlight .s1,
+.highlight .ss {
+  color: #34d399;
+}
+
+.highlight .se,
+.highlight .si,
+.highlight .sr {
+  color: #6ee7b7;
+}
+
+/* Numbers & Constants */
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .il,
+.highlight .mo,
+.highlight .mx,
+.highlight .no,
+.highlight .bp {
+  color: #fbbf24;
+}
+
+/* Functions, Classes & Identifiers */
+.highlight .nf,
+.highlight .fm {
+  color: #a78bfa;
+}
+
+.highlight .nc,
+.highlight .nn,
+.highlight .ne {
+  color: #f472b6;
+}
+
+.highlight .na,
+.highlight .nb,
+.highlight .nd,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm {
+  color: #93c5fd;
+}
+
+.highlight .nt {
+  color: #fb7185;
+}
+
+.highlight .p,
+.highlight .pi {
+  color: #94a3b8;
+}
+
+.highlight .err {
+  color: #fda4af;
+  background-color: rgba(244, 63, 94, 0.16);
+}
+
+.highlight .gd {
+  color: #fda4af;
+  background-color: rgba(244, 63, 94, 0.14);
+}
+
+.highlight .gi {
+  color: #6ee7b7;
+  background-color: rgba(16, 185, 129, 0.14);
+}
