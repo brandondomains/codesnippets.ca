@@ -3,89 +3,149 @@ layout: default
 title: "Home"
 ---
 
+{% assign sorted_snippets = site.snippets | sort: "updated" | reverse %}
+
 <section class="hero container">
-  <div class="hero-layout">
-    <div class="hero-copy">
-      <div class="hero-eyebrow">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>{{ site.snippets.size }} Verified Snippets · Zero External Dependencies</span>
-      </div>
-      <h1>Clean, drop-in code for everyday engineering problems.</h1>
-      <p class="hero-lead">
-        A fast, searchable library of self-contained functions, shell one-liners, and configuration patterns. Inspect the source, copy in one click, or open the revisioned Gist.
-      </p>
-
-      <div class="search-dock">
-        <div class="search-input-wrap">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="snippet-search" placeholder="Search by language, keyword, API, or tag (press / to focus)..." autocomplete="off" aria-label="Search code snippets">
-          <kbd class="kbd-hint">/</kbd>
-        </div>
-      </div>
+  <div class="hero-top">
+    <div class="hero-eyebrow">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>{{ site.snippets.size }} Verified Snippets · Zero External Dependencies</span>
     </div>
-
-    <div class="hero-preview" aria-hidden="true">
-      <div class="preview-card">
-        <div class="preview-header">
-          <span class="window-dots"><i></i><i></i><i></i></span>
-          <span class="preview-path">retry_backoff.py</span>
-          <span class="preview-badge">Python 3.12+</span>
-        </div>
-        <pre class="preview-code"><code><span class="tok-kw">def</span> <span class="tok-fn">with_backoff</span>(fn, retries=<span class="tok-num">4</span>, base=<span class="tok-num">0.25</span>):
-    <span class="tok-kw">for</span> attempt <span class="tok-kw">in</span> <span class="tok-fn">range</span>(retries + <span class="tok-num">1</span>):
-        <span class="tok-kw">try</span>:
-            <span class="tok-kw">return</span> fn()
-        <span class="tok-kw">except</span> Exception:
-            <span class="tok-kw">if</span> attempt == retries:
-                <span class="tok-kw">raise</span>
-            time.sleep(base * (<span class="tok-num">2</span> ** attempt) + random.uniform(<span class="tok-num">0</span>, <span class="tok-num">0.1</span>))</code></pre>
-      </div>
-    </div>
+    <h1>Clean, drop-in code for everyday engineering problems.</h1>
+    <p class="hero-lead">
+      A fast, searchable library of self-contained functions, shell recipes, and configuration patterns. Inspect snippets in the split-pane workbench, filter by language or tag, copy in one click, or open the revisioned Gist.
+    </p>
   </div>
-</section>
 
-<section id="languages" class="filter-bar-section container">
-  <div class="filter-bar">
-    <div class="filter-pills" role="tablist" aria-label="Filter snippets by language">
-      <button type="button" class="filter-pill is-active" data-lang="all">
-        All <span class="pill-count">{{ site.snippets.size }}</span>
-      </button>
-      {% assign langs = site.snippets | map: "language" | uniq | sort %}
-      {% for lang in langs %}
-        {% assign lang_items = site.snippets | where: "language", lang %}
-        <button type="button" class="filter-pill" data-lang="{{ lang | downcase }}">
-          {{ lang }} <span class="pill-count">{{ lang_items.size }}</span>
-        </button>
+  <!-- Interactive Split-Pane Code Workbench -->
+  <div id="workbench" class="workbench-shell" aria-label="Interactive Snippet Workbench">
+    <div class="wb-sidebar">
+      <div class="wb-sidebar-head">
+        <span class="wb-sidebar-title">SNIPPET EXPLORER</span>
+        <span class="wb-sidebar-count" id="wb-list-count">{{ sorted_snippets.size }}</span>
+      </div>
+      <div class="wb-file-list" id="wb-file-list" role="listbox" aria-label="Select a snippet to inspect">
+        {% for snippet in sorted_snippets %}
+          <button type="button"
+                  class="wb-file-item {% if forloop.first %}is-selected{% endif %}"
+                  role="option"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  data-wb-slug="{{ snippet.slug }}"
+                  data-wb-lang="{{ snippet.language | downcase | strip }}"
+                  data-wb-search="{{ snippet.title | downcase }} {{ snippet.description | downcase }} {{ snippet.language | downcase }} {{ snippet.category | downcase }} {{ snippet.tags | join: ' ' | downcase }} {{ snippet.filename | downcase }}">
+            <div class="wb-item-top">
+              <span class="wb-filename">{{ snippet.filename | default: snippet.slug }}</span>
+              <span class="lang-dot lang-{{ snippet.language | downcase | slugify }}">{{ snippet.language }}</span>
+            </div>
+            <div class="wb-item-title">{{ snippet.title }}</div>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="wb-viewer">
+      {% for snippet in sorted_snippets %}
+        <div class="wb-pane {% if forloop.first %}is-active{% endif %}" data-wb-pane="{{ snippet.slug }}" {% unless forloop.first %}hidden{% endunless %}>
+          <div class="wb-toolbar">
+            <div class="wb-tab-info">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <a href="{{ snippet.url | relative_url }}" class="wb-active-file" title="Open standalone page for {{ snippet.title }}">
+                {{ snippet.filename | default: snippet.slug }}
+              </a>
+              <span class="lang-pill lang-{{ snippet.language | downcase | slugify }}">{{ snippet.language }}</span>
+              {% if snippet.runtime %}<span class="meta-badge">{{ snippet.runtime }}</span>{% endif %}
+            </div>
+
+            <div class="wb-toolbar-actions">
+              <a href="{{ snippet.url | relative_url }}" class="btn-ghost btn-sm" title="Open full snippet page">
+                <span>Permalink</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+              </a>
+              {% if snippet.gist_url %}
+              <a href="{{ snippet.gist_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm" title="View canonical GitHub Gist">
+                <span>Gist ↗</span>
+              </a>
+              {% endif %}
+              <button type="button" class="btn-copy-sm" data-copy-target="wb-code-{{ snippet.slug }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wb-summary-strip">
+            <p>{{ snippet.description }}</p>
+            <div class="wb-strip-tags">
+              {% for tag in snippet.tags %}
+                <button type="button" class="tag-btn" data-tag="{{ tag | downcase }}">#{{ tag }}</button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="wb-code-scroll">
+            <pre class="wb-pre"><code id="wb-code-{{ snippet.slug }}">{{ snippet.code | escape }}</code></pre>
+          </div>
+        </div>
       {% endfor %}
     </div>
+  </div>
+</section>
 
-    <div class="filter-status">
-      <span id="visible-count">Showing {{ site.snippets.size }} snippets</span>
-      <button type="button" id="reset-filters" class="btn-link" hidden>Reset</button>
+<!-- Search & Language Filter Controls -->
+<section id="languages" class="filter-bar-section container">
+  <div class="controls-stack">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="snippet-search" placeholder="Filter workbench &amp; index by language, keyword, function, or #tag (press / to focus)..." autocomplete="off" aria-label="Search code snippets">
+      <kbd class="kbd-hint">/</kbd>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills" role="tablist" aria-label="Filter snippets by language">
+        <button type="button" class="filter-pill is-active" data-lang="all" aria-pressed="true">
+          All <span class="pill-count">{{ site.snippets.size }}</span>
+        </button>
+        {% assign langs = site.snippets | map: "language" | uniq | sort %}
+        {% for lang in langs %}
+          {% assign lang_items = site.snippets | where: "language", lang %}
+          <button type="button" class="filter-pill" data-lang="{{ lang | downcase | strip }}" aria-pressed="false">
+            {{ lang }} <span class="pill-count">{{ lang_items.size }}</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="filter-status">
+        <span id="visible-count">Showing {{ site.snippets.size }} snippets</span>
+        <button type="button" id="reset-filters" class="btn-link" hidden>Reset filters</button>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- Full Card Directory -->
 <section id="snippets" class="snippet-stream container">
   <div class="snippet-grid" id="snippet-grid">
-    {% assign sorted_snippets = site.snippets | sort: "updated" | reverse %}
     {% for snippet in sorted_snippets %}
       <article class="snippet-card"
-               data-lang="{{ snippet.language | downcase }}"
+               data-slug="{{ snippet.slug }}"
+               data-lang="{{ snippet.language | downcase | strip }}"
                data-tags="{{ snippet.tags | join: ',' | downcase }}"
-               data-search="{{ snippet.title | downcase }} {{ snippet.description | downcase }} {{ snippet.language | downcase }} {{ snippet.category | downcase }} {{ snippet.tags | join: ' ' | downcase }} {{ snippet.code | downcase | escape }}">
+               data-search="{{ snippet.title | downcase }} {{ snippet.description | downcase }} {{ snippet.language | downcase }} {{ snippet.category | downcase }} {{ snippet.filename | downcase }} {{ snippet.tags | join: ' ' | downcase }} {{ snippet.code | downcase | escape }}">
         <div class="card-top">
           <div class="card-badges">
             <span class="lang-pill lang-{{ snippet.language | downcase | slugify }}">{{ snippet.language }}</span>
             {% if snippet.runtime %}<span class="runtime-text">{{ snippet.runtime }}</span>{% endif %}
           </div>
           <div class="card-actions">
+            <button type="button" class="btn-ghost btn-xs" data-load-wb="{{ snippet.slug }}" title="Load into Workbench above">
+              <span>Inspect</span>
+            </button>
             {% if snippet.gist_url %}
             <a href="{{ snippet.gist_url }}" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Open on GitHub Gist" aria-label="Open {{ snippet.title }} on GitHub Gist">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
             {% endif %}
-            <button type="button" class="btn-copy-sm" data-copy-target="code-{{ forloop.index }}" aria-label="Copy {{ snippet.title }}">
+            <button type="button" class="btn-copy-sm" data-copy-target="code-{{ snippet.slug }}" aria-label="Copy {{ snippet.title }}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Copy</span>
             </button>
@@ -99,10 +159,10 @@ title: "Home"
 
         <div class="card-code-shell">
           <div class="code-file-bar">
-            <span>{{ snippet.filename | default: snippet.slug }}</span>
-            <a href="{{ snippet.url | relative_url }}" class="expand-link">Full view →</a>
+            <a href="{{ snippet.url | relative_url }}" class="file-bar-link">{{ snippet.filename | default: snippet.slug }}</a>
+            <a href="{{ snippet.url | relative_url }}" class="expand-link">Open snippet →</a>
           </div>
-          <pre class="card-pre"><code id="code-{{ forloop.index }}">{{ snippet.code | escape }}</code></pre>
+          <pre class="card-pre"><code id="code-{{ snippet.slug }}">{{ snippet.code | escape }}</code></pre>
         </div>
 
         <div class="card-footer">
@@ -130,7 +190,7 @@ title: "Home"
   <div class="contribute-card">
     <div class="contribute-text">
       <h2>Looking for a specific utility or language?</h2>
-      <p>Every snippet is maintained as a public GitHub Gist with revision history and issue comments. Browse the complete Gist feed or open a discussion on GitHub.</p>
+      <p>Every snippet is maintained as a public GitHub Gist with revision history and issue comments. Browse the complete Gist archive or read the editorial standards.</p>
     </div>
     <div class="contribute-actions">
       <a href="{{ site.author.gists }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Explore GitHub Gists</a>
