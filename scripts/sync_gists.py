@@ -34,6 +34,7 @@ EXT_LANGUAGE_MAP: dict[str, tuple[str, str]] = {
     ".zsh": ("Bash", "bash"),
     ".sql": ("SQL", "sql"),
     ".rb": ("Ruby", "ruby"),
+    ".php": ("PHP", "php"),
     ".c": ("C", "c"),
     ".cpp": ("C++", "cpp"),
     ".java": ("Java", "java"),
@@ -42,7 +43,11 @@ EXT_LANGUAGE_MAP: dict[str, tuple[str, str]] = {
     ".toml": ("TOML", "toml"),
     ".json": ("JSON", "json"),
     ".html": ("HTML", "html"),
+    ".htm": ("HTML", "html"),
     ".css": ("CSS", "css"),
+    ".scss": ("SCSS", "scss"),
+    ".xml": ("XML", "xml"),
+    ".htaccess": ("Apache", "apache"),
 }
 
 IGNORED_COMPANION_FILES = {"readme.md", "notes.md", "license", "license.md"}
@@ -125,11 +130,15 @@ def pick_primary_and_notes(files_dict: dict[str, Any]) -> tuple[dict[str, Any] |
 
 
 def detect_language(filename: str, api_language: str | None) -> tuple[str, str]:
+    lower_name = filename.lower()
+    if lower_name == ".htaccess" or lower_name.startswith("htaccess"):
+        return ("Apache", "apache")
     ext = Path(filename).suffix.lower()
     if ext in EXT_LANGUAGE_MAP:
         return EXT_LANGUAGE_MAP[ext]
-    if api_language:
-        return api_language, api_language.lower()
+    if api_language and api_language.strip():
+        clean_lang = api_language.strip()
+        return clean_lang, slugify(clean_lang)
     return "Plaintext", "plaintext"
 
 
@@ -145,11 +154,14 @@ def render_snippet_markdown(gist_detail: dict[str, Any]) -> tuple[str, str] | No
         return None
 
     filename = primary.get("filename") or "snippet.txt"
-    code = primary.get("content") or ""
-    if not code.strip():
+    raw_code = (primary.get("content") or "").replace("\r\n", "\n").replace("\r", "\n")
+    if not raw_code.strip():
         return None
 
-    fallback_title = Path(filename).stem.replace("_", " ").replace("-", " ").title()
+    # Expand tabs to 4 spaces so YAML block scalars never encounter tab-indentation errors in Ruby Psych
+    code = raw_code.expandtabs(4)
+
+    fallback_title = Path(filename).stem.replace("_", " ").replace("-", " ").strip().title() or filename
     title, summary, tags, skip = parse_description_and_tags(gist_detail.get("description") or "", fallback_title)
     if skip:
         return None
@@ -162,11 +174,11 @@ def render_snippet_markdown(gist_detail: dict[str, Any]) -> tuple[str, str] | No
     gist_url = gist_detail.get("html_url") or f"https://gist.github.com/{gist_id}"
     updated_iso = (gist_detail.get("updated_at") or gist_detail.get("created_at") or "")[:10]
 
-    base_slug = slugify(Path(filename).stem)
+    base_slug = slugify(Path(filename).stem or filename)
     slug = f"{base_slug}-{gist_id[:6]}"
 
     indented_code = "\n".join(f"  {line}" if line else "" for line in code.rstrip("\n").splitlines())
-    tags_yaml = ", ".join(tags)
+    tags_yaml = ", ".join(yaml_quote(t) for t in tags)
 
     front_matter = [
         "---",
@@ -181,14 +193,16 @@ def render_snippet_markdown(gist_detail: dict[str, Any]) -> tuple[str, str] | No
         f"gist_url: {yaml_quote(gist_url)}",
         f"updated: {updated_iso}",
         "synced_from_gist: true",
-        "code: |",
+        "code: |2",
         indented_code,
         "---",
     ]
 
     body = "\n".join(front_matter) + "\n"
     if notes:
-        body += f"\n{notes}\n"
+        # Wrap notes in raw tags if they contain Liquid-like braces so Jekyll never tries to evaluate snippet docs
+        safe_notes = f"{{% raw %}}\n{notes}\n{{% endraw %}}" if ("{{" in notes or "{%" in notes) else notes
+        body += f"\n{safe_notes}\n"
 
     return f"{slug}.md", body
 

@@ -120,7 +120,7 @@ title: "Home"
         <button type="button" class="filter-pill is-active" data-lang="all" aria-pressed="true">
           All <span class="pill-count">{{ site.snippets.size }}</span>
         </button>
-        {% assign langs = site.snippets | map: "language" | uniq | sort %}
+        {% assign langs = site.snippets | map: "language" | compact | uniq | sort %}
         {% for lang in langs %}
           {% assign lang_items = site.snippets | where: "language", lang %}
           <button type="button" class="filter-pill" data-lang="{{ lang | downcase | strip }}" aria-pressed="false">

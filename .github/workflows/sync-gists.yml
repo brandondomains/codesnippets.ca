@@ -33,7 +33,7 @@ jobs:
       - name: Sync public Gists into _snippets/
         env:
           GIST_USERNAME: brandonhimpfen
-          GIST_SYNC_TOKEN: ${{ secrets.GIST_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          GIST_SYNC_TOKEN: ${{ secrets.GIST_SYNC_TOKEN }}
         run: |
           PRUNE_FLAG="--prune"
           if [ "${{ github.event.inputs.prune_deleted }}" = "false" ]; then
