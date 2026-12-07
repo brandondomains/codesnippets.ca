@@ -1,21 +1,35 @@
-title: CodeSnippets.ca
-description: Ready-to-copy, dependency-light developer snippets, CLI one-liners, and production patterns backed by canonical GitHub Gists.
+title: "CodeSnippets.ca"
+description: "Production-tested code snippets, utilities, and shell recipes for Python, Rust, JavaScript, Go, and Linux."
 url: "https://codesnippets.ca"
 baseurl: ""
+author:
+  name: "Brandon Himpfen"
+  url: "https://himpfen.com"
+  github: "https://github.com/brandonhimpfen"
+  gists: "https://gist.github.com/brandonhimpfen"
+
+markdown: kramdown
+highlighter: rouge
 permalink: pretty
 
 collections:
   snippets:
     output: true
-    permalink: /snippets/:name/
+    permalink: /snippets/:slug/
 
 defaults:
   - scope:
       path: ""
       type: "snippets"
     values:
-      layout: snippet
+      layout: "snippet"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
 
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE

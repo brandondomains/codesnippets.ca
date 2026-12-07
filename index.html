@@ -1,116 +1,140 @@
 ---
 layout: default
-title: Dependency-Light Developer Snippets & Patterns
-description: Copy-ready utility functions, streaming pipelines, CLI one-liners, and database patterns indexed in Jekyll and backed by GitHub Gists.
+title: "Home"
 ---
-<section class="hero-workbench">
-  <div class="hero-left">
-    <div class="hero-kicker">
-      <span class="kicker-badge">CANONICAL GIST INDEX</span>
-      <span class="kicker-meta">{{ site.snippets | size }} production snippets · zero external deps</span>
-    </div>
-    <h1>Copy-ready code patterns, without the boilerplate.</h1>
-    <p class="hero-summary">
-      CodeSnippets.ca catalogs compact, self-contained utilities across JavaScript, Python, TypeScript, Go, Rust, SQL, and Bash—each inspectable inline and anchored to a canonical GitHub Gist.
-    </p>
-    <div class="hero-controls">
-      <a class="btn btn-primary" href="{{ '/snippets/' | relative_url }}">Open Snippet Workbench</a>
-      <a class="btn btn-ghost" href="#featured-snippets">Inspect Featured</a>
+
+<section class="hero container">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{{ site.snippets.size }} Verified Snippets · Zero External Dependencies</span>
+      </div>
+      <h1>Clean, drop-in code for everyday engineering problems.</h1>
+      <p class="hero-lead">
+        A fast, searchable library of self-contained functions, shell one-liners, and configuration patterns. Inspect the source, copy in one click, or open the revisioned Gist.
+      </p>
+
+      <div class="search-dock">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="snippet-search" placeholder="Search by language, keyword, API, or tag (press / to focus)..." autocomplete="off" aria-label="Search code snippets">
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
     </div>
 
-    <div class="lang-strip" aria-label="Filter by language">
-      <span class="strip-label">Languages:</span>
-      {% assign langs = site.snippets | map: 'language' | uniq | sort %}
-      {% for lang in langs %}
-        <a class="lang-chip" href="{{ '/snippets/' | relative_url }}?lang={{ lang | downcase | url_encode }}">{{ lang }}</a>
-      {% endfor %}
+    <div class="hero-preview" aria-hidden="true">
+      <div class="preview-card">
+        <div class="preview-header">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span class="preview-path">retry_backoff.py</span>
+          <span class="preview-badge">Python 3.12+</span>
+        </div>
+        <pre class="preview-code"><code><span class="tok-kw">def</span> <span class="tok-fn">with_backoff</span>(fn, retries=<span class="tok-num">4</span>, base=<span class="tok-num">0.25</span>):
+    <span class="tok-kw">for</span> attempt <span class="tok-kw">in</span> <span class="tok-fn">range</span>(retries + <span class="tok-num">1</span>):
+        <span class="tok-kw">try</span>:
+            <span class="tok-kw">return</span> fn()
+        <span class="tok-kw">except</span> Exception:
+            <span class="tok-kw">if</span> attempt == retries:
+                <span class="tok-kw">raise</span>
+            time.sleep(base * (<span class="tok-num">2</span> ** attempt) + random.uniform(<span class="tok-num">0</span>, <span class="tok-num">0.1</span>))</code></pre>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="hero-right">
-    <div class="interactive-terminal">
-      <div class="terminal-header">
-        <div class="terminal-tabs" role="tablist" aria-label="Quick preview snippets">
-          {% assign featured = site.snippets | where: 'featured', true %}
-          {% for item in featured limit: 3 %}
-            <button type="button"
-              class="term-tab {% if forloop.first %}is-active{% endif %}"
-              role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              data-preview-tab="{{ forloop.index0 }}">
-              {{ item.filename }}
+<section id="languages" class="filter-bar-section container">
+  <div class="filter-bar">
+    <div class="filter-pills" role="tablist" aria-label="Filter snippets by language">
+      <button type="button" class="filter-pill is-active" data-lang="all">
+        All <span class="pill-count">{{ site.snippets.size }}</span>
+      </button>
+      {% assign langs = site.snippets | map: "language" | uniq | sort %}
+      {% for lang in langs %}
+        {% assign lang_items = site.snippets | where: "language", lang %}
+        <button type="button" class="filter-pill" data-lang="{{ lang | downcase }}">
+          {{ lang }} <span class="pill-count">{{ lang_items.size }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="filter-status">
+      <span id="visible-count">Showing {{ site.snippets.size }} snippets</span>
+      <button type="button" id="reset-filters" class="btn-link" hidden>Reset</button>
+    </div>
+  </div>
+</section>
+
+<section id="snippets" class="snippet-stream container">
+  <div class="snippet-grid" id="snippet-grid">
+    {% assign sorted_snippets = site.snippets | sort: "updated" | reverse %}
+    {% for snippet in sorted_snippets %}
+      <article class="snippet-card"
+               data-lang="{{ snippet.language | downcase }}"
+               data-tags="{{ snippet.tags | join: ',' | downcase }}"
+               data-search="{{ snippet.title | downcase }} {{ snippet.description | downcase }} {{ snippet.language | downcase }} {{ snippet.category | downcase }} {{ snippet.tags | join: ' ' | downcase }} {{ snippet.code | downcase | escape }}">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="lang-pill lang-{{ snippet.language | downcase | slugify }}">{{ snippet.language }}</span>
+            {% if snippet.runtime %}<span class="runtime-text">{{ snippet.runtime }}</span>{% endif %}
+          </div>
+          <div class="card-actions">
+            {% if snippet.gist_url %}
+            <a href="{{ snippet.gist_url }}" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Open on GitHub Gist" aria-label="Open {{ snippet.title }} on GitHub Gist">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            {% endif %}
+            <button type="button" class="btn-copy-sm" data-copy-target="code-{{ forloop.index }}" aria-label="Copy {{ snippet.title }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
             </button>
-          {% endfor %}
-        </div>
-        <button type="button" class="copy-btn" data-copy-terminal>Copy</button>
-      </div>
-
-      {% for item in featured limit: 3 %}
-        <div class="terminal-pane {% unless forloop.first %}is-hidden{% endunless %}" data-preview-pane="{{ forloop.index0 }}">
-          <pre><code data-terminal-code>{{ item.code | escape }}</code></pre>
-          <div class="terminal-footer">
-            <span>{{ item.language }} · {{ item.runtime }}</span>
-            <a href="{{ item.url | relative_url }}">Open detail view →</a>
           </div>
         </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
 
-<section class="category-matrix" aria-label="Browse by category">
-  {% assign categories = site.snippets | map: 'category' | uniq | sort %}
-  {% for cat in categories %}
-    {% assign cat_items = site.snippets | where: 'category', cat %}
-    <a class="matrix-cell" href="{{ '/snippets/' | relative_url }}?cat={{ cat | downcase | url_encode }}">
-      <div class="matrix-top">
-        <span class="matrix-name">{{ cat }}</span>
-        <span class="matrix-count">{{ cat_items | size }}</span>
-      </div>
-      <span class="matrix-sub">
-        {% for s in cat_items limit: 2 %}{{ s.filename }}{% unless forloop.last %}, {% endunless %}{% endfor %}
-      </span>
-    </a>
-  {% endfor %}
-</section>
+        <h2 class="card-title">
+          <a href="{{ snippet.url | relative_url }}">{{ snippet.title }}</a>
+        </h2>
+        <p class="card-desc">{{ snippet.description }}</p>
 
-<section class="workbench-section" id="featured-snippets">
-  <div class="section-bar">
-    <div>
-      <span class="section-eyebrow">FEATURED PATTERNS</span>
-      <h2>High-leverage building blocks</h2>
-    </div>
-    <a class="text-action" href="{{ '/snippets/' | relative_url }}">Browse all {{ site.snippets | size }} snippets →</a>
-  </div>
+        <div class="card-code-shell">
+          <div class="code-file-bar">
+            <span>{{ snippet.filename | default: snippet.slug }}</span>
+            <a href="{{ snippet.url | relative_url }}" class="expand-link">Full view →</a>
+          </div>
+          <pre class="card-pre"><code id="code-{{ forloop.index }}">{{ snippet.code | escape }}</code></pre>
+        </div>
 
-  <div class="tile-grid">
-    {% assign featured_all = site.snippets | where: 'featured', true %}
-    {% for snippet in featured_all %}
-      {% include snippet-card.html snippet=snippet %}
+        <div class="card-footer">
+          <div class="card-tags">
+            {% for tag in snippet.tags %}
+              <button type="button" class="tag-btn" data-tag="{{ tag | downcase }}">#{{ tag }}</button>
+            {% endfor %}
+          </div>
+          {% if snippet.updated %}
+          <time class="card-date" datetime="{{ snippet.updated | date_to_xmlschema }}">{{ snippet.updated | date: "%b %Y" }}</time>
+          {% endif %}
+        </div>
+      </article>
     {% endfor %}
   </div>
+
+  <div id="empty-state" class="empty-state" hidden>
+    <h3>No matching snippets found</h3>
+    <p>Try clearing your search term or switching back to all languages.</p>
+    <button type="button" id="empty-reset" class="btn-primary">Show All Snippets</button>
+  </div>
 </section>
 
-<section class="architecture-band">
-  <div class="arch-header">
-    <span class="section-eyebrow">ARCHITECTURE</span>
-    <h2>Static index in Jekyll. Living source on Gist.</h2>
-  </div>
-  <div class="arch-cols">
-    <div class="arch-step">
-      <span class="step-num">01 // INDEX</span>
-      <h3>Structured Front Matter</h3>
-      <p>Every snippet lives in <code>_snippets/</code> with runtime metadata, tags, and inline code so static search works instantaneously without client-side JSON fetches.</p>
+<section class="contribute-band container">
+  <div class="contribute-card">
+    <div class="contribute-text">
+      <h2>Looking for a specific utility or language?</h2>
+      <p>Every snippet is maintained as a public GitHub Gist with revision history and issue comments. Browse the complete Gist feed or open a discussion on GitHub.</p>
     </div>
-    <div class="arch-step">
-      <span class="step-num">02 // COPY</span>
-      <h3>One-Click Clipboard</h3>
-      <p>Inspect complete implementations directly inside compact code tiles or full-screen file views and copy clean source in a single click.</p>
-    </div>
-    <div class="arch-step">
-      <span class="step-num">03 // CANONICAL</span>
-      <h3>GitHub Gist Revisioning</h3>
-      <p>Each entry links out to its canonical GitHub Gist for raw URLs, git revision history, forks, and threaded discussion.</p>
+    <div class="contribute-actions">
+      <a href="{{ site.author.gists }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Explore GitHub Gists</a>
+      <a href="{{ '/about/' | relative_url }}" class="btn-ghost">About &amp; License</a>
     </div>
   </div>
 </section>

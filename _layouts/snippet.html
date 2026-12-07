@@ -1,102 +1,62 @@
 ---
 layout: default
 ---
-<div class="inspector-shell">
-  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
-    <a href="{{ '/' | relative_url }}">Index</a>
-    <span>/</span>
-    <a href="{{ '/snippets/' | relative_url }}">{{ page.category }}</a>
-    <span>/</span>
-    <span class="crumb-current">{{ page.filename }}</span>
-  </nav>
 
-  <header class="inspector-head">
-    <div class="inspector-title-block">
-      <div class="inspector-badges">
-        <span class="lang-pill lang-{{ page.lang_badge | default: 'txt' }}">{{ page.language }}</span>
-        <span class="meta-chip">{{ page.category }}</span>
-        <span class="meta-chip">{{ page.difficulty }}</span>
-      </div>
-      <h1>{{ page.title }}</h1>
-      <p class="inspector-lede">{{ page.description }}</p>
+<article class="snippet-detail container">
+  <div class="breadcrumb">
+    <a href="{{ '/' | relative_url }}">← All Snippets</a>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-lang">{{ page.language }}</span>
+  </div>
+
+  <header class="detail-header">
+    <div class="detail-meta-row">
+      <span class="lang-pill lang-{{ page.language | downcase | slugify }}">{{ page.language }}</span>
+      {% if page.runtime %}<span class="meta-badge">{{ page.runtime }}</span>{% endif %}
+      {% if page.category %}<span class="meta-badge">{{ page.category }}</span>{% endif %}
+      {% if page.updated %}<span class="meta-date">Updated {{ page.updated | date: "%b %-d, %Y" }}</span>{% endif %}
     </div>
-    <div class="inspector-cta">
-      <button type="button" class="btn btn-primary" data-copy-main>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <span>Copy Code</span>
-      </button>
-      <a class="btn btn-ghost" href="{{ page.gist_url }}" target="_blank" rel="noopener">Open Canonical Gist ↗</a>
+
+    <h1 class="detail-title">{{ page.title }}</h1>
+    <p class="detail-description">{{ page.description }}</p>
+
+    {% if page.tags %}
+    <div class="tag-row">
+      {% for tag in page.tags %}
+        <a href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}#snippets" class="tag-chip">#{{ tag }}</a>
+      {% endfor %}
     </div>
+    {% endif %}
   </header>
 
-  <div class="inspector-grid">
-    <div class="inspector-main">
-      <div class="editor-window">
-        <div class="editor-bar">
-          <div class="editor-tabs">
-            <span class="editor-tab is-active">
-              <span class="lang-dot lang-{{ page.lang_badge | default: 'txt' }}"></span>
-              {{ page.filename }}
-            </span>
-          </div>
-          <div class="editor-tools">
-            <span class="editor-stat">{{ page.lines }} lines</span>
-            <button type="button" class="copy-btn" data-copy-main>Copy</button>
-          </div>
-        </div>
-        <div class="editor-body">
-          <div class="line-numbers" aria-hidden="true" data-line-numbers></div>
-          <pre class="editor-pre"><code id="main-snippet-code">{{ page.code | escape }}</code></pre>
-        </div>
+  <section class="code-workbench">
+    <div class="workbench-bar">
+      <div class="workbench-file">
+        <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="filename">{{ page.filename | default: page.slug }}</span>
       </div>
-
-      <section class="notes-panel">
-        <h2>Implementation Notes</h2>
-        <div class="notes-prose">
-          {{ content }}
-        </div>
-        <div class="tag-row">
-          {% for tag in page.tags %}
-            <a class="micro-tag" href="{{ '/snippets/' | relative_url }}?q={{ tag | url_encode }}">#{{ tag }}</a>
-          {% endfor %}
-        </div>
-      </section>
+      <div class="workbench-actions">
+        {% if page.gist_url %}
+        <a href="{{ page.gist_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>View Gist</span>
+        </a>
+        {% endif %}
+        <button type="button" class="btn-copy" data-copy-target="detail-raw-code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy Code</span>
+        </button>
+      </div>
     </div>
 
-    <aside class="inspector-rail">
-      <div class="rail-box">
-        <h3>Manifest</h3>
-        <dl class="manifest-list">
-          <div><dt>File</dt><dd><code>{{ page.filename }}</code></dd></div>
-          <div><dt>Language</dt><dd>{{ page.language }}</dd></div>
-          <div><dt>Runtime</dt><dd>{{ page.runtime }}</dd></div>
-          <div><dt>Category</dt><dd>{{ page.category }}</dd></div>
-          <div><dt>Complexity</dt><dd>{{ page.difficulty }}</dd></div>
-          <div><dt>Source</dt><dd><a href="{{ page.gist_url }}" target="_blank" rel="noopener">GitHub Gist ↗</a></dd></div>
-        </dl>
-      </div>
+    <div class="workbench-code">
+      <pre><code id="detail-raw-code" class="language-{{ page.language | downcase }}">{{ page.code | escape }}</code></pre>
+    </div>
+  </section>
 
-      <div class="rail-box">
-        <h3>Related in {{ page.category }}</h3>
-        <div class="related-stack">
-          {% assign related = site.snippets | where: 'category', page.category %}
-          {% assign count = 0 %}
-          {% for item in related %}
-            {% unless item.url == page.url %}
-              {% if count < 4 %}
-                <a class="related-item" href="{{ item.url | relative_url }}">
-                  <span class="related-file">{{ item.filename }}</span>
-                  <span class="related-name">{{ item.title }}</span>
-                </a>
-                {% assign count = count | plus: 1 %}
-              {% endif %}
-            {% endunless %}
-          {% endfor %}
-          {% if count == 0 %}
-            <p class="rail-empty">No other snippets in {{ page.category }} yet. <a href="{{ '/snippets/' | relative_url }}">Browse all →</a></p>
-          {% endif %}
-        </div>
-      </div>
-    </aside>
-  </div>
-</div>
+  {% if content != "" %}
+  <section class="detail-notes prose">
+    {{ content }}
+  </section>
+  {% endif %}
+</article>

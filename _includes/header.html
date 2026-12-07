@@ -1,21 +1,24 @@
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="CodeSnippets.ca home">
-      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="26" height="26">
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="CodeSnippets.ca Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+          <path d="M23 21L13 32L23 43" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 21L51 32L41 43" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 17L29 47" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </span>
       <span class="brand-name">codesnippets<span class="brand-tld">.ca</span></span>
-      <span class="brand-tag">v2.0</span>
     </a>
 
-    <button class="palette-trigger" type="button" data-open-palette aria-label="Search snippets">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <span>Jump to snippet...</span>
-      <kbd>/</kbd>
-    </button>
-
-    <nav class="topnav" aria-label="Primary">
-      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="is-active"{% endif %}>Index</a>
-      <a href="{{ '/snippets/' | relative_url }}" {% if page.url contains '/snippets/' %}class="is-active"{% endif %}>Workbench <span class="nav-count">{{ site.snippets | size }}</span></a>
-      <a href="https://gist.github.com/brandonhimpfen" target="_blank" rel="noopener">Gists ↗</a>
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="{{ '/' | relative_url }}#snippets" class="nav-link">Browse</a>
+      <a href="{{ '/' | relative_url }}#languages" class="nav-link">Languages</a>
+      <a href="{{ '/about/' | relative_url }}" class="nav-link">About</a>
+      <a href="{{ site.author.gists }}" target="_blank" rel="noopener noreferrer" class="nav-link nav-gist">
+        <span>GitHub Gists</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
     </nav>
   </div>
 </header>

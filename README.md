@@ -1,58 +1,35 @@
 # CodeSnippets.ca
 
-A developer-focused Jekyll static site for indexing, previewing, and copying dependency-light code snippets backed by canonical GitHub Gists.
-
-## Structure
-
-```text
-.
-├── _config.yml
-├── _data/snippets.json
-├── _includes/
-│   ├── footer.html
-│   ├── header.html
-│   └── snippet-card.html
-├── _layouts/
-│   ├── default.html
-│   └── snippet.html
-├── _snippets/
-├── assets/
-│   ├── css/styles.css
-│   ├── images/logo.svg
-│   └── js/site.js
-├── snippets/index.html
-└── index.html
-```
-
-## Snippet Front Matter Format
-
-Each entry in `_snippets/` defines metadata and inline source code so static search and one-click copying work without runtime JSON fetches:
-
-```yaml
----
-title: "TypeScript: Exhaustive Switch Guard"
-slug: typescript-exhaustive-switch-guard
-filename: assertNever.ts
-language: TypeScript
-lang_badge: ts
-category: TypeScript
-difficulty: Beginner
-lines: 18
-runtime: "TypeScript >= 5.0"
-tags: ["typescript", "discriminated-unions", "type-safety", "never"]
-description: "Enforce compile-time exhaustiveness checks on discriminated unions."
-gist_url: https://gist.github.com/brandonhimpfen/typescript-exhaustive-switch-guard
-featured: true
-code: |
-  export function assertNever(value: never, message?: string): never {
-    throw new Error(message ?? `Unhandled discriminated union member: ${JSON.stringify(value)}`);
-  }
----
-```
+A curated, zero-dependency static index of production-tested code snippets, CLI utilities, and reusable patterns across Python, Rust, JavaScript, Go, SQL, and Bash.
 
 ## Local Development
 
 ```bash
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --livereload
 ```
+
+## Adding a Snippet
+
+Create a Markdown file inside `_snippets/`:
+
+```markdown
+---
+title: "Descriptive Snippet Title"
+description: "Clear summary of what this snippet solves and when to use it."
+language: "Python"
+runtime: "Python 3.12+"
+category: "Data & I/O"
+tags: [jsonl, streaming, generators]
+gist_url: "https://gist.github.com/brandonhimpfen"
+updated: 2026-12-06
+code: |
+  # Raw code copied to clipboard
+---
+
+Optional usage notes, edge cases, and examples in Markdown.
+```
+
+## Deployment
+
+Configured for GitHub Pages with custom domain `codesnippets.ca` (`CNAME` included).

@@ -1,13 +1,16 @@
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="container footer-inner">
     <div class="footer-left">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>CodeSnippets.ca — Indexed in Jekyll, canonical on GitHub Gist.</span>
+      <span class="footer-brand">CodeSnippets.ca</span>
+      <span class="footer-sep">·</span>
+      <span>MIT Licensed &amp; Production Tested</span>
     </div>
     <div class="footer-right">
-      <a href="{{ '/snippets/' | relative_url }}">All {{ site.snippets | size }} snippets</a>
-      <span class="sep">·</span>
-      <span>Curated by <a href="https://www.brandonhimpfen.com/" rel="noopener">Brandon Himpfen</a></span>
+      <a href="{{ site.author.url }}" target="_blank" rel="noopener noreferrer">Brandon Himpfen</a>
+      <span class="footer-sep">·</span>
+      <a href="{{ site.author.gists }}" target="_blank" rel="noopener noreferrer">Gist Archive</a>
+      <span class="footer-sep">·</span>
+      <a href="{{ '/about/' | relative_url }}">Usage &amp; License</a>
     </div>
   </div>
 </footer>
