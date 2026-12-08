@@ -8,7 +8,7 @@ filename: "bash-parse-arguments.sh"
 tags: ["bash"]
 gist_id: "3a3e03facbea7984e79d266c9bd7d9ee"
 gist_url: "https://gist.github.com/brandonhimpfen/3a3e03facbea7984e79d266c9bd7d9ee"
-updated: 2026-12-07
+updated: 2026-12-08
 synced_from_gist: true
 code: |2
   #!/usr/bin/env bash
